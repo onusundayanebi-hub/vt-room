@@ -55,7 +55,7 @@ Render deploys from a Git repository, so the folder goes to GitHub first.
 ## After the first deploy
 
 **Supabase**
-1. SQL Editor: paste and run `supabase.sql`.
+1. SQL Editor: paste and run `supabase.sql`. Run it again whenever you receive an updated copy; it is safe to run more than once. (The latest copy adds the dashboard's profile photo, default settings and saved classes.)
 2. Authentication, Providers: make sure **Email** is on.
 3. Authentication, URL Configuration: set **Site URL** to your Render address, and add `https://YOUR-SERVICE.onrender.com/**` under **Redirect URLs**. If you skip this, confirmation emails point to `localhost` and show "This site can't be reached". (If someone already clicked such a link, their email is confirmed anyway. They can open your real site and sign in.)
 
@@ -79,6 +79,13 @@ Render deploys from a Git repository, so the folder goes to GitHub first.
 - After paying, Paystack sends the person back to the app. The app confirms the payment straight away and unlocks Pro. If the person closes the page before returning, it is confirmed the next time they sign in.
 - If a payment cannot be confirmed, the account screen says why, shows the payment reference, and has a **Check again** button.
 - A **payment reminder** appears on the home page only from 5 days before the Pro payment is due, down to the day itself. After a missed payment, a 3-day grace period keeps Pro on and the reminder asks the host to update their card. Hosts who cancelled see **Renew Pro** instead.
+
+## Dashboard (profile page)
+- Every signed-in account has a **Dashboard** (the account button on the home page). It has three tabs.
+- **Profile**: the account name with the email underneath, a profile photo (upload, change or remove; resized to a small square so it loads fast), editable name, the plan, and sign out.
+- **Meetings**: *Meeting settings* (defaults for who can join and class length, used whenever a new class is created) and *My classes*, which lists **ongoing**, **scheduled** and **past** classes with their links. **Return to class** rejoins an ongoing class as host (or co-host) if the person left early. **Start class** opens a scheduled class from 15 minutes before its start. **Copy link**, **Add to calendar** and **Share** are there for scheduled ones. Co-hosts see classes they can return to, labelled Co-host.
+- **About**: about VT-ROOM and Extreme-Go Tech.
+- **One-time database update:** run the latest `supabase.sql` in the Supabase SQL editor (it is safe to run more than once). It adds the profile photo and defaults to `profiles`, and a `classes` table that remembers each class. Until it is run, nothing breaks: ongoing classes still show (they come from the live service), scheduled classes and the photo are kept on the device, and the dashboard says an update is pending.
 
 ## Hosts and classes (summary)
 
