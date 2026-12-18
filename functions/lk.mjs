@@ -5,7 +5,7 @@ import {
   Fail, KEY, SECRET, WS, json, sign, twirp, roomOf, hostKeyOf, hashOf, rid, str, parseMeta, roomMeta, setRoomMeta, findPart,
   seal, unseal, roleOf, normEmail, makeTicket, readTicket,
 } from '../lib/lk.mjs';
-import { authConfigured, authUser, getProfile, isEnding, isPro } from '../lib/supa.mjs';
+import { authConfigured, authUser, getProfile, isEnding, isPro, listClasses, markClassEnded, saveClass, saveProfileFields } from '../lib/supa.mjs';
 
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const FREE_MIN = Number(process.env.FREE_MINUTES || 40);
@@ -79,7 +79,7 @@ const ACTIONS = {
     if (!user) return { plan: 'pro', limitMin: 0, accounts: false };
     const p = await getProfile(user.id);
     const pro = isPro(p);
-    return { ...user, plan: pro ? 'pro' : 'free', limitMin: pro ? 0 : FREE_MIN, periodEnd: p && p.current_period_end, ending: pro && isEnding(p), accounts: true };
+    return { ...user, plan: pro ? 'pro' : 'free', limitMin: pro ? 0 : FREE_MIN, periodEnd: p && p.current_period_end, ending: pro && isEnding(p), accounts: true, avatar: (p && p.avatar) || '', prefs: (p && p.prefs) || null };
   },
   // A signed-in host opens a new class now, or schedules one for later. The class belongs to the verified email of
   // that account. Free accounts can run classes of up to FREE_MIN minutes; Pro accounts choose any length.
@@ -100,10 +100,71 @@ const ACTIONS = {
       if (startsAt > Date.now() + 366 * 86400000) throw new Fail('Pick a start date within the next year.');
       // Scheduled: no room exists until the host opens the class, so nothing is kept open in the meantime.
       const ticket = makeTicket({ v: 1, c: code, t: title, m: mode, s: startsAt, d: dur, o: seal(email), n: name });
+      await saveClass({ code, user_id: user.id, owner_email: email, title, mode, starts_at: new Date(startsAt).toISOString(), duration_min: dur, ticket });
       return { scheduled: true, code, ticket, startsAt, durationMin: dur, title, mode, plan: pro ? 'pro' : 'free', email };
     }
     const m = await openRoom({ room, title, mode, dur, ownerEmail: email, pro });
+    await saveClass({ code, user_id: user.id, owner_email: email, title, mode, duration_min: dur });
     return { ...hostCreds(room, m, user, 'owner', name), code, title, mode, plan: m.plan, limitMin: dur, email };
+  },
+  // The dashboard: every class this person hosts or co-hosts, with where each one stands right now.
+  async dash(b, req) {
+    const user = await authUser(req);
+    if (!user) throw new Fail('The dashboard needs a signed-in account.', 403);
+    const email = normEmail(user.email), now = Date.now();
+    const byCode = new Map();
+    const saved = await listClasses(user.id);
+    for (const r of saved.ok && Array.isArray(saved.data) ? saved.data : []) {
+      byCode.set(r.code, {
+        code: r.code, title: r.title, mode: r.mode, role: 'owner', durationMin: r.duration_min || 0,
+        startsAt: r.starts_at ? Date.parse(r.starts_at) : 0, ticket: r.ticket || '', createdAt: Date.parse(r.created_at) || 0,
+        ended: !!r.ended_at, live: '', endsAt: 0,
+      });
+    }
+    let rooms = [];
+    try { rooms = (await twirp('ListRooms', {})).rooms || []; } catch (e) { console.error('dash: rooms', e.message); }
+    for (const rm of rooms) {
+      const meta = parseMeta(rm.metadata), role = roleOf(meta, email);
+      if (!role) continue;
+      const code = String(rm.name).replace(/^c-/, '');
+      const c = byCode.get(code) || { code, title: meta.title || 'Class', mode: meta.mode, durationMin: meta.lim || 0, startsAt: 0, ticket: '', createdAt: 0, ended: false };
+      byCode.set(code, { ...c, role, title: c.title || meta.title, ended: false, live: meta.started ? 'live' : 'open', endsAt: meta.endsAt || 0 });
+    }
+    const out = [];
+    for (const c of byCode.values()) {
+      let status = c.live;
+      if (!status) {
+        const len = c.durationMin ? c.durationMin * 60000 : 6 * 3600000;
+        status = !c.ended && c.startsAt && c.startsAt + len + 30 * 60000 > now ? 'scheduled' : 'ended';
+      }
+      out.push({ code: c.code, title: c.title, mode: c.mode, role: c.role, status, startsAt: c.startsAt, durationMin: c.durationMin, endsAt: c.endsAt, ticket: status === 'scheduled' ? c.ticket : '', createdAt: c.createdAt });
+    }
+    const rank = { live: 0, open: 0, scheduled: 1, ended: 2 };
+    out.sort((a, z) => rank[a.status] - rank[z.status] || (a.status === 'scheduled' ? a.startsAt - z.startsAt : (z.startsAt || z.createdAt) - (a.startsAt || a.createdAt)));
+    return { classes: out.slice(0, 40), now, setup: { classes: saved.ok } };
+  },
+  // Profile photo (a small square JPEG, sent as a data URL) and the defaults used when creating a class.
+  async profileset(b, req) {
+    const user = await authUser(req);
+    if (!user) throw new Fail('Please sign in to continue.', 401);
+    const fields = {};
+    if ('avatar' in b) {
+      const a = String(b.avatar || '');
+      if (a && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a)) throw new Fail('That image is not valid. Choose a JPG or PNG photo.');
+      if (a.length > 90000) throw new Fail('That photo is too large. Choose a smaller one.');
+      fields.avatar = a || null;
+    }
+    if (b.prefs) {
+      const d = Math.round(Number(b.prefs.durationMin));
+      fields.prefs = { mode: b.prefs.mode === 'open' ? 'open' : 'approval', durationMin: Number.isFinite(d) && d >= 0 && d <= 600 ? d : null };
+    }
+    if (!Object.keys(fields).length) throw new Fail('Nothing to save.');
+    const r = await saveProfileFields(user.id, user.email, fields);
+    if (!r.ok) {
+      if (r.missing) throw new Fail('Saving to your account needs a one-time database update (run the latest supabase.sql). It is kept on this device for now.', 409, { code: 'SETUP' });
+      throw new Fail('Could not save right now. Try again in a moment.', 502);
+    }
+    return { ok: true };
   },
   // The owner publishes the class settings once connected. This starts the clock for time-limited classes, and only works once.
   async meta(b) {
@@ -226,6 +287,7 @@ const ACTIONS = {
     const meta = await roomMeta(room);
     if (!meta || !meta.endsAt || Date.now() < meta.endsAt) throw new Fail('This class has not reached its time limit.', 409);
     await twirp('DeleteRoom', { room });
+    await markClassEnded(room.slice(2));
     return { ok: true };
   },
   async admit(b) {
@@ -270,6 +332,7 @@ const ACTIONS = {
   async end(b, req) {
     const { room } = await requireOwner(b, req);
     await twirp('DeleteRoom', { room });
+    await markClassEnded(room.slice(2));
     return { ok: true };
   },
 };
