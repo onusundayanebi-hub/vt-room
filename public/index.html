@@ -270,6 +270,26 @@ a.btn{text-decoration:none}.rtop .tb{min-height:34px}
 .schc h2{margin:0 0 6px}.schc .when{font-weight:650;margin:0 0 4px}
 #sched .cin{display:flex;gap:8px}#sched .cin input{flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;background:var(--sf);color:var(--ink)}
 #sched .chips{display:flex;gap:8px;flex-wrap:wrap}#sched .foot{margin-top:auto}
+/* ===== dashboard ===== */
+.dav{width:var(--s,40px);height:var(--s,40px);border-radius:50%;object-fit:cover;background:var(--c,#f2b632);color:#10241f;font-weight:700;font-size:calc(var(--s,40px)*.36);display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+#acctb .dav{margin-right:7px;vertical-align:-5px}
+.dh{display:flex;align-items:center;gap:16px;padding:4px 0 16px}.dh .g{min-width:0;display:flex;flex-direction:column;gap:3px}
+.dh .dn{font:600 21px/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;overflow-wrap:anywhere}.dh .de{color:var(--mu);font-size:14px;overflow-wrap:anywhere}.dh .pill{align-self:flex-start;margin-top:5px}
+.avb{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;flex:none}
+.avb .cam{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--bi);display:grid;place-items:center;border:2px solid var(--bg,#f4f6f5)}
+.avb .cam svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--ln);background:var(--sf);border-radius:18px;padding:16px;margin-bottom:12px}
+.card label.f:last-of-type{margin-bottom:12px}
+.dsec{font:600 19px/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:20px 0 10px}.dgrp{font-size:13px;font-weight:650;color:var(--mu);margin:16px 0 8px}
+.cls{border:1px solid var(--ln);background:var(--sf);border-radius:16px;padding:14px;margin-bottom:10px}
+.cls .ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cls .ch b{overflow-wrap:anywhere}.cls .ch>span{display:flex;gap:6px;flex:none}
+.cls .cw{font-size:13px;margin:6px 0 0}.cls .ca{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cls .ca .btn{width:auto}
+.st{display:inline-block;font-size:11.5px;font-weight:650;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--mu);white-space:nowrap}.st.live{background:#d9f5e6;color:#0b6b3b}.st.end{background:#ececec;color:#666}
+.abt .abl{display:block;margin:6px 0 12px;border-radius:14px}.abt h3{font-size:23px;line-height:1.25;margin:0 0 14px}.abt p{line-height:1.65;margin:0 0 14px;font-size:15.5px}
+.abt .abf{font-weight:650;border-top:1px solid var(--ln);padding-top:16px;margin-top:22px;color:var(--mu);font-size:14px}
+.dsh{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.nb{white-space:nowrap}
+@media(min-width:760px){#acct .body,#acct .top{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -328,7 +348,7 @@ a.btn{text-decoration:none}.rtop .tb{min-height:34px}
    <p class="mu" style="margin:0 0 10px">If you run this site: add <b>SUPABASE_URL</b>, <b>SUPABASE_ANON_KEY</b> and <b>SUPABASE_SERVICE_ROLE_KEY</b> in your hosting settings (environment variables), then redeploy. Step 2 of the README has the full steps, including turning on email sign-in.</p>
    <p class="mu" style="margin:0 0 16px">If you are a host, ask the site owner to finish this, then come back and create your class.</p>
    <button class="btn" data-a="recheck">Check again</button></div></div></section>
-<section id="acct"><div class="top"><button class="ic" data-a="back" aria-label="Back">‹</button><span class="t">Account</span></div><div class="body" id="acb"></div></section>
+<section id="acct"><div class="top"><button class="ic" data-a="back" aria-label="Back">‹</button><span class="t">Dashboard</span></div><div class="body" id="acb"></div><input type="file" id="avf" accept="image/*" hidden></section>
 <section id="end"><div class="top"><span class="t" id="et">Class ended</span></div><div class="body" id="eb"></div></section>
 <section id="sched"><div class="top"><button class="ic" data-a="home" aria-label="Done">‹</button><span class="t">Class scheduled</span></div><div class="body" id="schb"></div></section>
 <div class="toast" id="toast" hidden></div>
@@ -636,7 +656,7 @@ async function loadAcc(){try{ACC=await lk({action:'me'})}catch(e){if(/sign in/i.
 const intent=getIntent(),onAuth=!!document.querySelector('#auth.on');
  if(intent&&(onAuth||document.querySelector('#welcome.on'))){clearIntent();if(intent==='create'){hist=['welcome'];tab('create');go('start')}}
  else if(onAuth){const jt=sessionStorage.getItem('jointry');if(jt){sessionStorage.removeItem('jointry');try{const j=JSON.parse(jt);hist=['welcome'];tab('join');go('start');$('#jc').value=j.c.slice(0,4)+'-'+j.c.slice(4);$('#jn').value=j.n;$('#jm').value=ACC.email;$('#je').textContent='';liveJoin(j.c,j.n,ACC.email).catch(x=>{$('#je').textContent=x.message})}catch{hist=['welcome'];show('welcome',true)}}else{hist=['welcome'];show('welcome',true)}}}
-function prefill(){durOpts();if(!ACC)return;const n=$('#jn'),m=$('#jm'),c=$('#cn');if(n&&!n.value)n.value=ACC.name||'';if(m&&!m.value)m.value=ACC.email||'';if(c&&ACC.name)c.value=ACC.name;const ce=$('#cem');if(ce&&ACC.email){ce.value=ACC.email;ce.readOnly=true}}
+function prefill(){durOpts();{const cm=$('#cmode'),pf=myPrefs();if(cm&&!cm.dataset.touched&&pf&&pf.mode)cm.value=pf.mode}if(!ACC)return;const n=$('#jn'),m=$('#jm'),c=$('#cn');if(n&&!n.value)n.value=ACC.name||'';if(m&&!m.value)m.value=ACC.email||'';if(c&&ACC.name)c.value=ACC.name;const ce=$('#cem');if(ce&&ACC.email){ce.value=ACC.email;ce.readOnly=true}}
 /* ---------- paying for Pro ---------- */
 const keepRef=ref=>{try{if(ref)localStorage.setItem('vt-payref',JSON.stringify({ref,t:Date.now()}))}catch{}};
 const savedRef=()=>{try{const p=JSON.parse(localStorage.getItem('vt-payref')||'null');return p&&p.ref&&Date.now()-p.t<3*864e5?p.ref:''}catch{return''}};
@@ -673,17 +693,99 @@ function acctNotes(){const r=renewInfo();let h='';
  if(PAYN&&ACC&&ACC.plan!=='pro')h+=`<div class="upg"><span>${esc(PAYN.msg)}</span>${PAYN.ref?'<button type="button" class="btn sm alt" data-a="payagain">Check again</button>':''}</div>`;
  if(r)h+=`<div class="upg"><span>${esc(renewMsg(r))}</span></div>`;return h}
 
-function renderAcct(){renewBanner();const b=$('#acctb');if(!CFG||!CFG.auth)b.hidden=true;else{b.hidden=false;b.textContent=ACC?fn(ACC.name||ACC.email)+' · '+(ACC.plan==='pro'?'Pro':'Free'):'Sign in'}
- const e=$('#acb');if(!e)return;if(!ACC){e.innerHTML='';return}
- const pro=ACC.plan==='pro',lim=CFG.freeMinutes||40,until=ACC.periodEnd?new Date(ACC.periodEnd).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
- e.innerHTML=`<div class="li" style="border:0"><div class="av" style="--c:#f2b632">${ini(ACC.name||'?')}</div><div class="g"><b>${esc(ACC.name)}</b><span>${esc(ACC.email)} · signed in with ${esc(ACC.provider)}</span></div></div>
- ${acctNotes()}<div class="plan ${pro?'pro':''}"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${pro?'Pro plan':'Free plan'}</b><span class="pill">${pro?'Active':'Free'}</span></div>
+/* ---------- dashboard ---------- */
+let DT='profile',DASH={loading:false,classes:null,err:'',setup:true,t:0},DTM=0;
+const akey=()=>'vt-avatar:'+((ACC&&ACC.email)||''),pkey=()=>'vt-prefs:'+((ACC&&ACC.email)||''),skey=()=>'vt-sched:'+((ACC&&ACC.email)||'');
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lsDel=k=>{try{localStorage.removeItem(k)}catch{}};
+const myAvatar=()=>(ACC&&ACC.avatar)||lsGet(akey())||'';
+const myPrefs=()=>{if(ACC&&ACC.prefs)return ACC.prefs;try{return JSON.parse(lsGet(pkey())||'null')}catch{return null}};
+const avatarHTML=(size,extra='')=>{const a=myAvatar();return a?`<img class="dav" src="${esc(a)}" alt="" style="--s:${size}px">`:`<div class="dav" style="--s:${size}px;--c:#f2b632" aria-hidden="true">${esc(ini(ACC.name||ACC.email||'?'))}</div>`};
+function rememberSched(o){try{const l=JSON.parse(lsGet(skey())||'[]').filter(x=>x.code!==o.code);l.unshift({code:o.code,title:o.title,mode:o.mode,startsAt:o.startsAt,durationMin:o.durationMin,ticket:o.ticket});lsSet(skey(),JSON.stringify(l.slice(0,20)))}catch{}}
+function mergeLocal(list){let l=[];try{l=JSON.parse(lsGet(skey())||'[]')}catch{}const now=Date.now(),keep=[];
+ for(const x of l){if(x.startsAt+(x.durationMin?x.durationMin*60000:6*3600000)+30*60000<now)continue;keep.push(x);if(!list.some(c=>c.code===x.code))list.push({code:x.code,title:x.title,mode:x.mode,role:'owner',status:'scheduled',startsAt:x.startsAt,durationMin:x.durationMin,endsAt:0,ticket:x.ticket})}
+ lsSet(skey(),JSON.stringify(keep));return list.sort((a,z)=>({live:0,open:0,scheduled:1,ended:2}[a.status]-{live:0,open:0,scheduled:1,ended:2}[z.status])||(a.status==='scheduled'?a.startsAt-z.startsAt:0))}
+const findCls=c=>(DASH.classes||[]).find(x=>x.code===c);
+function planCard(){const pro=ACC.plan==='pro',lim=CFG.freeMinutes||40,until=ACC.periodEnd?new Date(ACC.periodEnd).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+ return `${acctNotes()}<div class="plan ${pro?'pro':''}"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${pro?'Pro plan':'Free plan'}</b><span class="pill">${pro?'Active':'Free'}</span></div>
  <ul class="feat">${pro?'<li>Unlimited live class minutes</li><li>Record classes to your device</li><li>Every feature, no limits</li>':`<li>Live classes up to ${lim} minutes each</li><li>All live features: video, screen share, slides, chat and polls</li><li class="no">No recording</li>`}</ul>
- ${pro?`<p class="mu" style="font-size:13px;margin:0 0 10px">${ACC.ending?'Your subscription is cancelled and will not renew. You keep Pro until '+esc(until)+'.':'Renews monthly. Current period ends '+esc(until)+'.'}</p><button class="btn alt" data-a="portal">Manage or cancel subscription</button>${ACC.ending&&CFG.billing?'<button class="btn" data-a="upgrade" style="margin-top:8px">Resubscribe</button>':''}`:(CFG.billing?`<button class="btn" data-a="upgrade">Upgrade to Pro · ${esc(CFG.proLabel)}</button>`:'<p class="mu" style="font-size:13px">Pro upgrades are not available on this site yet.</p>')}</div>
- <button class="btn alt" data-a="signout" style="margin-top:14px">Sign out</button>`}
+ ${pro?`<p class="mu" style="font-size:13px;margin:0 0 10px">${ACC.ending?'Your subscription is cancelled and will not renew. You keep Pro until '+esc(until)+'.':'Renews monthly. Current period ends '+esc(until)+'.'}</p><button class="btn alt" data-a="portal">Manage or cancel subscription</button>${ACC.ending&&CFG.billing?'<button class="btn" data-a="upgrade" style="margin-top:8px">Resubscribe</button>':''}`:(CFG.billing?`<button class="btn" data-a="upgrade">Upgrade to Pro · ${esc(CFG.proLabel)}</button>`:'<p class="mu" style="font-size:13px">Pro upgrades are not available on this site yet.</p>')}</div>`}
+function dashHead(){return `<div class="dh"><button type="button" class="avb" data-a="photo" aria-label="Change profile photo">${avatarHTML(76)}<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span></button><div class="g"><b class="dn">${esc(ACC.name||ACC.email)}</b><span class="de">${esc(ACC.email)}</span><span class="pill">${ACC.plan==='pro'?'Pro':'Free'} plan</span></div></div>`}
+function dashProfile(){const has=!!myAvatar();
+ return `<div class="card"><b>Profile photo</b><p class="mu" style="font-size:13px;margin:4px 0 12px">Shown on your dashboard and home page.</p><div class="chips" style="margin:0"><button type="button" class="btn sm" data-a="photo">${has?'Change photo':'Upload photo'}</button>${has?'<button type="button" class="btn sm alt" data-a="rmphoto">Remove</button>':''}</div><p class="err" id="phe" role="alert" style="min-height:0;margin:8px 0 0"></p></div>
+ <div class="card"><label class="f" for="dname">Account name<input id="dname" value="${esc(ACC.name||'')}" autocomplete="name" maxlength="80"></label><label class="f" for="dmail">Email<input id="dmail" value="${esc(ACC.email)}" readonly></label>
+ <div class="chips" style="margin:0"><button type="button" class="btn sm" data-a="savename">Save name</button></div><p class="mu" id="dnm" style="font-size:12.5px;margin:8px 0 0">Signed in with ${esc(ACC.provider||'email')}.</p></div>
+ ${planCard()}<button class="btn alt" data-a="signout" style="margin-top:14px">Sign out</button>`}
+function clsRow(c){const link=schLink({code:c.code,title:c.title,ticket:c.ticket}),live=c.status==='live'||c.status==='open',owner=c.role==='owner';
+ const st=live?'<span class="st live">Ongoing</span>':c.status==='scheduled'?'<span class="st">Scheduled</span>':'<span class="st end">Ended</span>',role=owner?'':' <span class="st">Co-host</span>';
+ let when='';
+ if(live){const left=c.endsAt?Math.max(0,Math.round((c.endsAt-Date.now())/60000)):0;when=(c.status==='open'?'Opened, waiting for the host to start. ':'')+(c.endsAt?'Ends at '+fmtTime(c.endsAt)+' ('+left+' min left)':'No fixed end time')}
+ else if(c.status==='scheduled')when=fmtWhen(c.startsAt)+' · '+durLabel(c.durationMin);
+ else when=[c.startsAt?fmtWhen(c.startsAt):'',c.durationMin?durLabel(c.durationMin):''].filter(Boolean).join(' · ');
+ let acts='',note='';
+ if(live)acts=`<button type="button" class="btn sm" data-a="crejoin" data-v="${esc(c.code)}">Return to class</button><button type="button" class="btn sm alt" data-a="ccopy" data-v="${esc(c.code)}">Copy link</button>`;
+ else if(c.status==='scheduled'){const can=Date.now()>=c.startsAt-15*60000;
+  acts=(owner?`<button type="button" class="btn sm" data-a="cstart" data-v="${esc(c.code)}" ${can?'':'disabled'}>Start class</button>`:'')+`<button type="button" class="btn sm alt" data-a="ccopy" data-v="${esc(c.code)}">Copy link</button><button type="button" class="btn sm alt" data-a="cics" data-v="${esc(c.code)}">Add to calendar</button><button type="button" class="btn sm alt" data-a="cshare" data-v="${esc(c.code)}">Share</button>`;
+  if(owner&&!can)note='You can start it from '+fmtTime(c.startsAt-15*60000)+' on '+new Date(c.startsAt-15*60000).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+'.'}
+ return `<div class="cls"><div class="ch"><b>${esc(c.title)}</b><span>${st}${role}</span></div><div class="mu cw">${esc(when)}</div>${acts?`<div class="ca">${acts}</div>`:''}${note?`<p class="mu" style="font-size:12.5px;margin:8px 0 0">${esc(note)}</p>`:''}</div>`}
+function classList(){
+ if(DASH.loading&&!DASH.classes)return '<p class="mu">Loading your classes…</p>';
+ if(DASH.err&&!DASH.classes)return `<div class="upg"><span>${esc(DASH.err)}</span><button type="button" class="btn sm" data-a="dashref">Try again</button></div>`;
+ const all=DASH.classes||[];
+ if(!all.length)return `<div class="card" style="text-align:center"><p style="margin:0 0 6px"><b>No classes yet</b></p><p class="mu" style="font-size:13px;margin:0 0 14px">Classes you create or co-host appear here, so you can return to them if you leave before they finish.</p><button type="button" class="btn sm" data-a="start" data-v="create" style="margin:0 auto">Create a class</button></div>`;
+ const grp=(t,l)=>l.length?`<h4 class="dgrp">${t}</h4>`+l.map(clsRow).join(''):'';
+ return (DASH.setup===false?'<p class="mu" style="font-size:12.5px;margin:0 0 10px">Scheduled and past classes are only kept on this device until the site owner applies the latest database update.</p>':'')
+  +grp('Ongoing',all.filter(c=>c.status==='live'||c.status==='open'))+grp('Scheduled',all.filter(c=>c.status==='scheduled'))+grp('Past',all.filter(c=>c.status==='ended').slice(0,10))}
+function dashMeet(){const pf=myPrefs()||{},fm=FM(),pro=proOK(),durs=DUR.filter(m=>pro||(m>0&&m<=fm)),mode=pf.mode==='open'?'open':'approval',dv=pf.durationMin!=null&&durs.includes(pf.durationMin)?pf.durationMin:(pro?60:Math.max(...durs.filter(m=>m>0)));
+ return `<h3 class="dsec">Meeting settings</h3>
+ <div class="card"><b>Defaults for new classes</b>
+ <label class="f" for="dmode" style="margin-top:12px">Who can join<select id="dmode" class="dsel" style="margin-top:6px"><option value="approval" ${mode==='approval'?'selected':''}>I admit each person</option><option value="open" ${mode==='open'?'selected':''}>Anyone with the link</option></select></label>
+ <label class="f" for="ddur">Class length<select id="ddur" class="dsel" style="margin-top:6px">${durs.map(m=>`<option value="${m}" ${m===dv?'selected':''}>${durLabel(m)}</option>`).join('')}</select></label>
+ <div class="chips" style="margin:0"><button type="button" class="btn sm" data-a="savedef">Save defaults</button></div><p class="mu" id="dsm" style="font-size:12.5px;margin:8px 0 0"></p></div>
+ <div class="dsh"><h3 class="dsec" style="margin:0">My classes</h3><button type="button" class="btn sm alt" data-a="dashref" style="margin:0">${DASH.loading?'Refreshing…':'Refresh'}</button></div>${classList()}`}
+function dashAbout(){return `<div class="abt"><img class="abl" src="logo.svg" alt="" width="60" height="60"><h3 class="serif">VT-ROOM – Virtual Training Room</h3>
+ <p><span class="nb">VT-ROOM</span> is a modern virtual conferencing and collaboration platform designed to facilitate seamless online learning, meetings, presentations, and professional engagements.</p>
+ <p>Equipped with powerful interactive tools, <span class="nb">VT-ROOM</span> provides users with an integrated digital environment featuring a dedicated presentation area, real-time screen sharing, and an interactive whiteboard for illustrations, annotations, and collaborative learning.</p>
+ <p>Developed by Extreme-Go Tech, a digital technology company led by Onu Sunday, Founder and CEO, <span class="nb">VT-ROOM</span> is designed to enhance virtual communication, simplify knowledge sharing, and make remote collaboration more engaging, productive, and effective.</p>
+ <p class="abf">Designed &amp; Developed by Extreme-Go Tech.</p></div>`}
+function renderAcct(){renewBanner();const b=$('#acctb');
+ if(!CFG||!CFG.auth)b.hidden=true;else{b.hidden=false;b.innerHTML=ACC?(myAvatar()?`<img class="dav" src="${esc(myAvatar())}" alt="" style="--s:20px">`:'')+esc(fn(ACC.name||ACC.email))+' · '+(ACC.plan==='pro'?'Pro':'Free'):'Sign in'}
+ const e=$('#acb');if(!e)return;if(!ACC){e.innerHTML='';return}
+ e.innerHTML=dashHead()+`<div class="seg s3" role="tablist">${[['profile','Profile'],['meet','Meetings'],['about','About']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${DT===k}" data-a="dtab" data-v="${k}">${l}</button>`).join('')}</div>`+(DT==='meet'?dashMeet():DT==='about'?dashAbout():dashProfile())}
+async function dashLoad(force){if(DASH.loading||!ACC)return;if(!force&&DASH.classes&&Date.now()-DASH.t<20000)return;DASH.loading=true;DASH.err='';if($('#acct.on')&&DT==='meet')renderAcct();
+ try{const r=await lk({action:'dash'});DASH.classes=mergeLocal(r.classes||[]);DASH.setup=!!(r.setup&&r.setup.classes);DASH.t=Date.now()}
+ catch(e){DASH.err=e.message==='NOSERVER'?'Your classes are not available in demo mode.':e.message;if(!DASH.classes&&e.message!=='NOSERVER')DASH.classes=mergeLocal([])}
+ DASH.loading=false;if($('#acct.on'))renderAcct()}
+function dashTimer(){clearInterval(DTM);DTM=setInterval(()=>{if(!$('#acct.on')){clearInterval(DTM);DTM=0;return}if(DT==='meet')dashLoad(true)},45000)}
+async function setAvatar(file){const er=$('#phe');if(er)er.textContent='';
+ try{if(!file||!/^image\//.test(file.type))throw new Error('Choose an image file (JPG or PNG).');
+  const bmp=await createImageBitmap(file),S=256,c=document.createElement('canvas');c.width=c.height=S;const m=Math.min(bmp.width,bmp.height);c.getContext('2d').drawImage(bmp,(bmp.width-m)/2,(bmp.height-m)/2,m,m,0,0,S,S);
+  let q=.86,url=c.toDataURL('image/jpeg',q);while(url.length>60000&&q>.4){q-=.1;url=c.toDataURL('image/jpeg',q)}
+  await saveAvatar(url)}catch(e){const x=$('#phe');if(x)x.textContent=/Choose an image/.test(e.message)?e.message:'That photo could not be used. Try a JPG or PNG.'}}
+async function saveAvatar(url){ACC.avatar=url;if(url)lsSet(akey(),url);else lsDel(akey());renderAcct();
+ try{await lk({action:'profileset',avatar:url});toast(url?'Photo saved':'Photo removed')}catch(e){toast(e.code==='SETUP'?'Saved on this device. '+e.message:e.message==='NOSERVER'?'Photo saved on this device.':e.message)}}
+const clsInfo=c=>{const x=findCls(c);return x&&{code:x.code,title:x.title,startsAt:x.startsAt,dur:x.durationMin,link:schLink({code:x.code,title:x.title,ticket:x.ticket}),ticket:x.ticket}};
+const myName=()=>{const n=(ACC.name||ACC.email.split('@')[0]).slice(0,100);return n.length<2?n+' ':n};
+Object.assign(A,{
+ acct(){if(!CFG||!CFG.auth)return toast('Accounts are not set up on this site yet.');if(!ACC){clearIntent();authFor('in');return go('auth')}renderAcct();go('acct');dashTimer();if(DT==='meet')dashLoad()},
+ dtab(v){DT=v;renderAcct();if(v==='meet')dashLoad(true)},
+ dashref(){dashLoad(true)},
+ photo(){$('#avf').click()},
+ rmphoto(){saveAvatar('')},
+ async savename(){const v=($('#dname').value||'').trim(),m=$('#dnm');if(v.length<2)return m.textContent='Enter at least 2 characters.';
+  try{const{error}=await SB.auth.updateUser({data:{full_name:v}});if(error)throw error;ACC.name=v;renderAcct();toast('Name saved')}catch(e){m.textContent=e.message||'Could not save your name.'}},
+ async savedef(){const pf={mode:$('#dmode').value,durationMin:+$('#ddur').value},m=$('#dsm');ACC.prefs=pf;lsSet(pkey(),JSON.stringify(pf));
+  for(const id of ['#cmode','#dur']){const e=$(id);if(e)delete e.dataset.touched}durOpts();prefill();m.textContent='Saved. New classes start with these settings.';
+  try{await lk({action:'profileset',prefs:pf})}catch(e){if(e.code==='SETUP')m.textContent='Saved on this device. '+e.message;else if(e.message!=='NOSERVER')m.textContent=e.message}},
+ async crejoin(c){try{await liveJoin(c,myName(),ACC.email,'')}catch(e){toast(e.message)}},
+ async cstart(c){const x=findCls(c);if(!x)return;try{await liveJoin(c,myName(),ACC.email,x.ticket||'')}catch(e){toast(e.code==='UPGRADE'?e.message:e.message)}},
+ ccopy(c){const x=clsInfo(c);if(x)copyText(x.link,'Class link copied')},
+ cics(c){const x=clsInfo(c);if(!x)return;SCH={...x};A.ics()},
+ async cshare(c){const x=clsInfo(c);if(!x)return;SCH={...x};A.sshare()},
+ async signout(){await SB.auth.signOut();ACC=null;DASH={loading:false,classes:null,err:'',setup:true,t:0};DT='profile';renderAcct();hist=['welcome'];show('welcome',true)}});
+document.getElementById('avf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)setAvatar(f)});
+
 {const st0=A.start;A.start=function(v){if(v==='create'&&needAccount())return;prefill();return st0.call(A,v)}}
 Object.assign(A,{
- acct(){if(!CFG||!CFG.auth)return toast('Accounts are not set up on this site yet.');if(!ACC){clearIntent();authFor('in');return go('auth')}renderAcct();go('acct')},
  social(v){SB.auth.signInWithOAuth({provider:v,options:{redirectTo:location.origin+location.pathname}}).then(({error})=>{if(error){const off=/provider is not enabled|unsupported provider/i.test(error.message);$('#aerr').textContent=off?'That sign-in option is not switched on for this site. Use your email and password instead.':error.message;if(off){const b=document.querySelector('#soc [data-v="'+v+'"]');if(b)b.remove();if(!$('#soc').children.length){$('#soc').hidden=true;$('.or').hidden=true}}}})},
  amode(v){AM=v;$('#ai').setAttribute('aria-selected',v==='in');$('#au').setAttribute('aria-selected',v==='up');$('#anl').hidden=v!=='up';$('#asub').textContent=v==='up'?'Create account':'Sign in';$('#ap').autocomplete=v==='up'?'new-password':'current-password';$('#aerr').textContent=''},
  recheck(){location.reload()},
@@ -692,7 +794,7 @@ Object.assign(A,{
  async upgradeTab(){const w=window.open('about:blank','_blank');try{const r=await lk({action:'checkout'},'billing');keepRef(r.reference);if(w)w.location.href=r.url;else location.href=r.url}catch(e){if(w)w.close();toast(e.message)}},
  async payagain(){const ref=PAYN&&PAYN.ref;if(!ref)return;toast('Checking your payment…');const out=await confirmPayment(ref);if(out==='ok')toast('Welcome to Pro! Everything is unlocked.');else{payProblem(ref,out);toast('Still not confirmed')}renderAcct()},
  async portal(){try{const r=await lk({action:'portal'},'billing');location.href=r.url}catch(e){toast(e.message)}},
- async signout(){await SB.auth.signOut();ACC=null;renderAcct();hist=['welcome'];show('welcome',true)}});
+ });
 /* ---------- full screen ---------- */
 let FS=false,FSN=false;
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -861,7 +963,7 @@ function enterLive(){clearInterval(tick);ST={};sheet=null;lastK='';L.in=true;L.s
  hist=['welcome','room'];show('room');render();
  tick=setInterval(()=>{S.seq++;const t=Date.now()-S.t0;$('#tm').textContent=Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');limTick()},1000);limTick();
  if(!L.lead){setTimeout(needSync,700);setTimeout(()=>{if(!L.got)needSync()},3500);setTimeout(()=>{if(!L.got)needSync()},8000)}}
-async function liveJoin(c,n,em,tk){clearInterval(JW);const info=await lk({action:'join',code:c,name:n,email:em,deviceId:devId(),ticket:tk||JTK||undefined});info.code=c;info.name=n;await connectRoom(info);L.state=info.state;JT=info.title;L.endsAt=info.endsAt||0;L.skew=(info.now||Date.now())-Date.now();
+async function liveJoin(c,n,em,tk){clearInterval(JW);const info=await lk({action:'join',code:c,name:n,email:em,deviceId:devId(),ticket:(tk===undefined?JTK:tk)||undefined});info.code=c;info.name=n;await connectRoom(info);L.state=info.state;JT=info.title;L.endsAt=info.endsAt||0;L.skew=(info.now||Date.now())-Date.now();
  if(info.fresh){L.lead=true;let mr;try{mr=await adm('meta',{meta:{title:info.title,mode:info.mode}})}catch(e){L.leaving=true;L.room.disconnect();L=null;throw e}
   L.endsAt=mr.endsAt||0;L.skew=(mr.now||Date.now())-Date.now();CODE=c.slice(0,4)+'-'+c.slice(4);enterLive();setTimeout(()=>open('invite'),700);return}
  if(info.role==='host'){L.state='admitted';CODE=c.slice(0,4)+'-'+c.slice(4);enterLive();toast(info.owner?'Welcome back. You are the host of this class':'You joined this class as a co-host');return}
@@ -944,10 +1046,11 @@ function showUpg(msg){const b=$('#durerr');b.hidden=false;b.innerHTML=`<span>${e
 function durCheck(){const b=$('#durerr');if(!b)return;if(overLimit())showUpg('Classes longer than '+FM()+' minutes need Pro. Upgrade to Pro to run longer classes, or choose '+FM()+' minutes or less.');else b.hidden=true}
 function durOpts(){const e=$('#dur');if(!e)return;const fm=FM(),pro=proOK(),cur=e.dataset.touched?e.value:'';
  e.innerHTML=DUR.map(m=>`<option value="${m}">${durLabel(m)}${!pro&&(m===0||m>fm)?' · Pro':''}</option>`).join('');
- e.value=cur&&DUR.includes(+cur)?cur:String(pro?60:Math.max(...DUR.filter(m=>m>0&&m<=fm)));durCheck()}
+ e.value=cur&&DUR.includes(+cur)?cur:String(pro?60:Math.max(...DUR.filter(m=>m>0&&m<=fm)));
+ {const pf=myPrefs();if(!e.dataset.touched&&pf&&pf.durationMin!=null&&DUR.includes(pf.durationMin)&&(pro||(pf.durationMin>0&&pf.durationMin<=fm)))e.value=String(pf.durationMin)}durCheck()}
 function tzNote(){const z=$('#stz');if(z)z.textContent='Times are in your time zone ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'local time')+').'}
 const schLink=o=>location.origin+location.pathname+'#join='+o.code+'&t='+encodeURIComponent(o.title)+(o.ticket?'&s='+o.ticket:'');
-function showScheduled(o){SCH={...o,dur:o.durationMin,link:schLink(o)};clearInterval(SCHT);
+function showScheduled(o){SCH={...o,dur:o.durationMin,link:schLink(o)};clearInterval(SCHT);if(!o.demo)rememberSched(o);
  $('#schb').innerHTML=`<div class="schc"><div class="ok" aria-hidden="true">✓</div><h2 class="serif">${esc(o.title)}</h2><p class="when">${esc(fmtWhen(o.startsAt))}</p><p class="mu" style="margin:0">${durLabel(o.durationMin)} · ${o.mode==='open'?'Anyone with the link can join':'You admit each person'}</p></div>
   <label class="mu" style="font-size:12px" for="sl">Class link</label><div class="cin" style="margin:4px 0 8px"><input readonly id="sl" value="${esc(SCH.link)}"><button class="btn sm" data-a="cpsl">Copy link</button></div>
   <p class="mu" style="font-size:12.5px;margin:0 0 12px">Share this link. People who open it wait until you start the class. Slides are not saved with a schedule, so upload them when you open the class.${o.demo?' Demo mode: this schedule is not saved.':''}</p>
@@ -967,7 +1070,7 @@ Object.assign(A,{
  ics(){if(!SCH)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsFor(SCH)],{type:'text/calendar'}));a.download=(SCH.title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'class')+'.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)},
  async sshare(){if(!SCH)return;const d={title:SCH.title,text:'Join “'+SCH.title+'” on '+fmtWhen(SCH.startsAt)+'.',url:SCH.link};if(navigator.share){try{await navigator.share(d)}catch{}}else copyText(d.text+' '+d.url,'Invitation copied')},
  async sstart(){if(!SCH)return;if(SCH.demo)return demoCreate(SCH.title,SCH.name);const b=$('#sst');b.disabled=true;try{await liveJoin(SCH.code,SCH.name,(ACC&&ACC.email)||'',SCH.ticket)}catch(e){if(e.code==='UPGRADE')toast(e.message);else toast(e.code==='NOTYET'?'Sign in with your host email to start this class.':e.message)}b.disabled=false}});
-document.addEventListener('change',e=>{if(e.target.id==='dur'){e.target.dataset.touched='1';durCheck()}else if(e.target.id==='sd'||e.target.id==='stm')tzNote()});
+document.addEventListener('change',e=>{if(e.target.id==='cmode')e.target.dataset.touched='1';if(e.target.id==='dur'){e.target.dataset.touched='1';durCheck()}else if(e.target.id==='sd'||e.target.id==='stm')tzNote()});
 {const _r=render;render=function(){_r();recPill();if(L&&L.host&&L.in)pubView()}}
 
 document.addEventListener('pointerdown',e=>{if(annOpen&&!e.target.closest('#annp,.ann'))A.annx()},true);
