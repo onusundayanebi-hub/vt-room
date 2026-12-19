@@ -1,7 +1,7 @@
 # Render Blueprint: Dashboard -> New -> Blueprint -> pick this repository.
 services:
   - type: web
-    name: vt-classroom
+    name: vt-room
     runtime: node
     region: frankfurt          # closest Render region to Nigeria. Others: oregon, ohio, virginia, singapore
     plan: starter              # "free" works for testing, but it goes to sleep after 15 minutes without visitors

@@ -1,5 +1,5 @@
 {
-  "name": "vt-classroom",
+  "name": "vt-room",
   "version": "1.0.0",
   "description": "Live classes with slides, attendance, scheduling and Pro plans. Runs on Render.",
   "private": true,

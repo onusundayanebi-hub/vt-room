@@ -1,4 +1,4 @@
-# VT - ClassRoom: deploying on Render
+# VT-Room: deploying on Render
 
 Live classes with video, slides, whiteboard, attendance, scheduling, co-hosts and a Pro plan. This folder is ready to deploy as a single Render web service. It has no npm dependencies (Node 20 or newer is all it needs).
 
@@ -29,13 +29,13 @@ Render deploys from a Git repository, so the folder goes to GitHub first.
    ```
    git init
    git add .
-   git commit -m "VT ClassRoom"
+   git commit -m "VT-Room"
    git branch -M main
-   git remote add origin https://github.com/YOUR-NAME/vt-classroom.git
+   git remote add origin https://github.com/YOUR-NAME/vt-room.git
    git push -u origin main
    ```
 2. In Render: **New, Blueprint**, connect the repository, and apply. Render reads `render.yaml` and asks for each key listed below. (Prefer clicking through? Use **New, Web Service** instead, with Runtime **Node**, Build command `npm install --omit=dev`, Start command `node server.mjs`, Health check path `/healthz`, then add the same environment variables.)
-3. Wait for the first deploy to finish. Your address is shown at the top of the service, like `https://vt-classroom.onrender.com`. Use it in the next steps.
+3. Wait for the first deploy to finish. Your address is shown at the top of the service, like `https://vt-room.onrender.com`. Use it in the next steps.
 
 ### Settings (environment variables)
 
@@ -84,7 +84,7 @@ Render deploys from a Git repository, so the folder goes to GitHub first.
 - Every signed-in account has a **Dashboard** (the account button on the home page). It has three tabs.
 - **Profile**: the account name with the email underneath, a profile photo (upload, change or remove; resized to a small square so it loads fast), editable name, the plan, and sign out.
 - **Meetings**: *Meeting settings* (defaults for who can join and class length, used whenever a new class is created) and *My classes*, which lists **ongoing**, **scheduled** and **past** classes with their links. **Return to class** rejoins an ongoing class as host (or co-host) if the person left early. **Start class** opens a scheduled class from 15 minutes before its start. **Copy link**, **Add to calendar** and **Share** are there for scheduled ones. Co-hosts see classes they can return to, labelled Co-host.
-- **About**: about VT-ROOM and Extreme-Go Tech.
+- **About**: about VT-Room and Extreme-Go Tech.
 - **One-time database update:** run the latest `supabase.sql` in the Supabase SQL editor (it is safe to run more than once). It adds the profile photo and defaults to `profiles`, and a `classes` table that remembers each class. Until it is run, nothing breaks: ongoing classes still show (they come from the live service), scheduled classes and the photo are kept on the device, and the dashboard says an update is pending.
 
 ## Hosts and classes (summary)
