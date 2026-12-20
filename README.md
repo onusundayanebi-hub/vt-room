@@ -2,6 +2,10 @@
 
 Live classes with video, slides, whiteboard, attendance, scheduling, co-hosts and a Pro plan. This folder is ready to deploy as a single Render web service. It has no npm dependencies (Node 20 or newer is all it needs).
 
+## What changed in this version
+
+The interface has a new look: a redesigned dashboard, a floating bottom toolbar in the live room, and a five-step "Create a class" wizard (class and host, access, start and duration, materials, review). Light and dark mode follow the device setting. Only `public/index.html` changed. Deploy exactly as before; no new settings are needed.
+
 ## What is in this folder
 
 | Path | What it is |
