@@ -1,0 +1,14 @@
+{
+  "name": "vt-room",
+  "version": "1.0.0",
+  "description": "Live classes with slides, attendance, scheduling and Pro plans. Runs on Render.",
+  "private": true,
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

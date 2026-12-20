@@ -4,7 +4,7 @@ Live classes with video, slides, whiteboard, attendance, scheduling, co-hosts an
 
 ## What changed in this version
 
-The interface has a new look: a redesigned dashboard, a floating bottom toolbar in the live room, and a five-step "Create a class" wizard (class and host, access, start and duration, materials, review). Light and dark mode follow the device setting. Only `public/index.html` changed. Deploy exactly as before; no new settings are needed.
+The interface has a new look: a redesigned dashboard, a floating bottom toolbar in the live room, and a five-step "Create a class" wizard (class and host, access, start and duration, materials, review). Light and dark mode follow the device setting. The live room toolbar keeps its original look but is slimmer, and now holds Present, Share screen, Whiteboard and Annotation. Signing in, creating an account or leaving a class opens the dashboard. Only `public/index.html` changed. Deploy exactly as before; no new settings are needed.
 
 ## What is in this folder
 
