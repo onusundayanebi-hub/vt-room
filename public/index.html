@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VT-Room</title>
+<title>VT-Room | Virtual Classes & Meetings</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="application-name" content="VT-Room">
+<meta name="theme-color" content="#14213D">
+<meta name="description" content="Teach, train and collaborate with VT-Room — your virtual classroom for live sessions, presentations and attendance.">
 <style>
 :root{--bg:#f3f6f4;--sf:#fff;--ink:#10241f;--mu:#5b6f69;--ln:#dce5e1;--btn:#14594b;--bi:#fff;--soft:#e8f0ec;--ch:#f2b632;--er:#b42318;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--mu:#8fa8a0;--ln:#24413a;--btn:#f2b632;--bi:#1a1500;--soft:#1a342e;--er:#ff8a80;color-scheme:dark}}
@@ -298,14 +300,36 @@ a.btn{text-decoration:none}.rtop .tb{min-height:34px}
 /* phones, while presenting: every video frame is the same size, two to a row, scrolling if there are many */
 @container app (max-width:559px){[data-layout=pres] #tiles{flex-wrap:wrap;align-content:flex-start;overflow-x:hidden;overflow-y:auto}[data-layout=pres] .tile{width:calc(50% - 4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* VT-Room 2.0 visual refresh — preserves existing application behaviour */
+:root{--bg:#F4F7FC;--sf:#FFFFFF;--ink:#14213D;--mu:#64748B;--ln:#E2E8F0;--btn:#3867F5;--bi:#FFFFFF;--soft:#EAF0FF;--ch:#16B8A6;--er:#C2414B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D172B;--sf:#15233D;--ink:#F1F5FF;--mu:#A8B6CC;--ln:#2A3A57;--btn:#6488FF;--bi:#FFFFFF;--soft:#1C2E4D;--ch:#31C8B3;--er:#FF929B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D172B;--sf:#15233D;--ink:#F1F5FF;--mu:#A8B6CC;--ln:#2A3A57;--btn:#6488FF;--bi:#FFFFFF;--soft:#1C2E4D;--ch:#31C8B3;--er:#FF929B;color-scheme:dark}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}.app{background:var(--bg)}
+@media(min-width:500px){.app{border-color:rgba(148,163,184,.2);box-shadow:0 28px 90px rgba(20,33,61,.16)}}
+section{background:var(--bg);transition-duration:.22s}
+.board{background:radial-gradient(100% 110% at 85% 0%,#3867F5 0%,#203B78 38%,#14213D 78%);color:#fff;padding:calc(24px + env(safe-area-inset-top,0)) 28px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-105px;bottom:-155px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.mark{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:22px;font-weight:750;letter-spacing:-.04em;display:flex;align-items:center;gap:9px;margin-bottom:30px}.mark svg{width:42px;height:42px}
+.tiles2{gap:12px;max-width:440px;margin:0 auto}.t2{border-radius:18px;box-shadow:0 12px 28px #0b173522;font-size:24px}.t2.s:after,.tile.sp:after{border-color:#16B8A6}
+.sheet0{padding:28px 26px 32px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.045em;font-weight:760;color:var(--ink)}h2{font-size:22px;letter-spacing:-.025em;font-weight:720;color:var(--ink)}.serif{font-family:Inter,ui-sans-serif,system-ui,sans-serif}.sheet0>p{font-size:15.5px;line-height:1.65;max-width:470px}
+.btn{min-height:52px;border-radius:13px;background:linear-gradient(135deg,#4774FF,#315CEB);box-shadow:0 7px 18px #3867f52b;font-weight:700;letter-spacing:-.01em;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px #3867f538;filter:saturate(1.08)}.btn.alt{background:var(--sf);color:var(--ink);border-color:var(--ln);box-shadow:0 2px 8px #14213d08}.btn.ghost{box-shadow:none}.btn.sm{min-height:42px;border-radius:11px}
+.ic{border-radius:12px;color:var(--ink);background:var(--sf);border:1px solid var(--ln);font-size:24px}.top{padding:14px 18px 8px;gap:10px}.top .t{font-size:15px;letter-spacing:-.01em}.body{padding:14px 24px 26px}
+.seg{background:#E9EEF8;border-radius:13px;padding:4px}.seg button{border-radius:10px}.seg [aria-selected=true]{color:#2449B8;box-shadow:0 2px 7px #14213d12}
+label.f{font-size:12.5px;color:var(--ink);font-weight:700;margin-bottom:16px}label.f input,.dsel{border:1px solid #D8E1EF!important;border-radius:12px!important;background:var(--sf)!important;min-height:50px!important;box-shadow:0 1px 2px #14213d05;transition:border-color .16s,box-shadow .16s}label.f input:focus,.dsel:focus{border-color:#6488FF!important;box-shadow:0 0 0 3px #3867f51a}#pv{border-radius:15px;border:1px solid var(--ln);background:linear-gradient(135deg,#14213D,#263D67);overflow:hidden}.err{color:var(--er)}
+#room{--bg:#0D172B;--sf:#15233D;--ink:#F1F5FF;--mu:#A8B6CC;--ln:#2A3A57;--soft:#1C2E4D;--btn:#3867F5;--bi:#fff;background:var(--bg);color:var(--ink)}#room .rtop{padding:12px 16px;font-size:13px;gap:9px}#room .rtop b{font-size:14px;letter-spacing:-.01em}#room .pill{background:#1B2B48;border-color:#344866;color:#D8E3F5;padding:5px 10px}#room .pill.rec{color:#56D8C2}#stage{border-radius:16px;box-shadow:0 14px 40px #0004}
+.tb{border-radius:10px;background:#192A47;border-color:#344866;color:#E7EEFC;min-height:40px}.tb[aria-pressed=true]{background:#3867F5;border-color:#6488FF;color:#fff}#dock{background:#111F36;border-top-color:#2A3A57;padding-top:10px}.dk{border-radius:12px;color:#DCE6F7;transition:background .15s,color .15s}.dk:hover{background:#203554}.dk.on2{color:#42D0BC}.dk.off{color:#FF929B}.tile{border-radius:13px}.tile.off{background:#243653;color:#E7EEFC}#shb{background:#15233D;color:#F1F5FF}.banner{background:#192A47;border-color:#344866;color:#F1F5FF}.toast{background:#E8F0FF;color:#14213D;box-shadow:0 8px 28px #0003}#room .sl h3{color:#2449B8}
+@media(min-width:820px){.board{border-radius:0 30px 30px 0;padding:48px 42px}.sheet0{padding:48px 54px;max-width:650px}.sheet0 h1{max-width:560px}.tiles2{max-width:500px}.top{padding-top:18px}.body{padding-inline:28px}}
+@media(max-width:819px){.board{padding-inline:24px}.sheet0{padding:26px 24px 30px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
 </style>
 </head>
 <body><div class="app" id="app">
 
 <section id="welcome" class="on"><div id="renb" class="upg" style="margin:12px 22px 0" hidden></div>
- <div class="board"><div class="mark serif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">  <rect x="22" y="28" width="84" height="56" rx="10" fill="none" stroke="#f4f1e6" stroke-width="6"/>  <path d="M50 100h28M64 84v16" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round"/>  <path d="M38 44l10 24 10-24" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>  <path d="M65 44h26M78 44v24" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round"/>  <circle cx="100" cy="30" r="10" fill="#f2b632"/></svg>VT-Room</div><button class="acctb" id="acctb" data-a="acct" hidden>Sign in</button>
-  <div class="tiles2" aria-hidden="true"><div class="t2 s" style="background:#f2b632">AY</div><div class="t2" style="background:#8fb8ff">CO</div><div class="t2" style="background:#9be3c0">FB</div><div class="t2" style="background:#f5a3a3">NE</div></div></div>
- <div class="sheet0"><h1 class="serif">Live classes, slides and attendance in one place.</h1><p class="mu" style="margin:0">Teach, train or join a session from any phone, tablet or laptop.</p>
+ <div class="board"><div class="mark serif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">  <rect x="22" y="28" width="84" height="56" rx="10" fill="none" stroke="#f4f1e6" stroke-width="6"/>  <path d="M50 100h28M64 84v16" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round"/>  <path d="M38 44l10 24 10-24" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>  <path d="M65 44h26M78 44v24" fill="none" stroke="#f4f1e6" stroke-width="6" stroke-linecap="round"/>  <circle cx="100" cy="30" r="10" fill="#16B8A6"/></svg>VT-Room</div><button class="acctb" id="acctb" data-a="acct" hidden>Sign in</button>
+  <div class="tiles2" aria-hidden="true"><div class="t2 s" style="background:#16B8A6">AY</div><div class="t2" style="background:#8FB4FF">CO</div><div class="t2" style="background:#72DCCB">FB</div><div class="t2" style="background:#E8A8B2">NE</div></div></div>
+ <div class="sheet0"><h1 class="serif">Your virtual classroom. Without boundaries.</h1><p class="mu" style="margin:0">Host live training, share presentations and bring learners together from any device.</p>
   <div class="stk"><button class="btn" data-a="start" data-v="join">Join a class</button><button class="btn alt" data-a="start" data-v="create">Create a class</button></div></div>
 </section>
 
