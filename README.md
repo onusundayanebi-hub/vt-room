@@ -125,3 +125,7 @@ Then open http://localhost:10000. Use Node 20.6 or newer.
 | Paid, but still on the Free plan | Open the account screen and press **Check again**. If it still fails, check the Paystack webhook URL, and read the Render logs. |
 | "We could not find an open class with this code" | Wrong code, class ended, or a scheduled class opened without its link. Use the class link. |
 | "This site can't be reached" on your Render address | The service is still deploying or asleep. Wait a minute and refresh. |
+
+## Note taker (Pro)
+Hosts on a Pro class get a Notes button. It transcribes speech in the browser (Web Speech API; Chrome, Edge, Safari) with speaker names and times. Participants see a Notes on pill with an opt-out. Notes can be copied or downloaded as .txt, and download from the panel.
+Saved notes: the transcript is saved to the host's account when they leave (or press Save to dashboard) and appears under Account > Meetings > Class notes, where the host can download or delete it. Run the updated supabase.sql once to create the class_notes table.
