@@ -129,3 +129,5 @@ Then open http://localhost:10000. Use Node 20.6 or newer.
 ## Note taker (Pro)
 Hosts on a Pro class get a Notes button. It transcribes speech in the browser (Web Speech API; Chrome, Edge, Safari) with speaker names and times. Participants see a Notes on pill with an opt-out. Notes can be copied or downloaded as .txt, and download from the panel.
 Saved notes: the transcript is saved to the host's account when they leave (or press Save to dashboard) and appears under Account > Meetings > Class notes, where the host can download or delete it. Run the updated supabase.sql once to create the class_notes table.
+
+Installable app (PWA): the site has a manifest and service worker, and shows an Install banner when opened. Needs HTTPS (Render provides it).

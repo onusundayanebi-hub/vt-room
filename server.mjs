@@ -19,7 +19,7 @@ async function handler(name) {
 }
 
 const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
   '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json',
 };
 const SECURITY = {
@@ -62,7 +62,7 @@ async function serveFile(req, res, pathname) {
   const ext = extname(file).toLowerCase();
   res.statusCode = 200;
   res.setHeader('content-type', TYPES[ext] || 'application/octet-stream');
-  res.setHeader('cache-control', ext === '.html' ? 'no-cache' : 'public, max-age=86400');
+  res.setHeader('cache-control', ext === '.html' || file.endsWith('sw.js') || ext === '.webmanifest' ? 'no-cache' : 'public, max-age=86400');
   if (req.method === 'HEAD') { res.end(); return true; }
   res.end(await readFile(file));
   return true;
