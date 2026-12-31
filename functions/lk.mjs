@@ -5,7 +5,7 @@ import {
   Fail, KEY, SECRET, WS, json, sign, twirp, roomOf, hostKeyOf, hashOf, rid, str, parseMeta, roomMeta, setRoomMeta, findPart,
   seal, unseal, roleOf, normEmail, makeTicket, readTicket,
 } from '../lib/lk.mjs';
-import { authConfigured, authUser, getProfile, isEnding, isPro, listClasses, markClassEnded, saveClass, saveProfileFields } from '../lib/supa.mjs';
+import { authConfigured, authUser, getProfile, isEnding, isPro, deleteNotes, getNotes, listClasses, listNotes, markClassEnded, saveNotes, saveClass, saveProfileFields } from '../lib/supa.mjs';
 
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const FREE_MIN = Number(process.env.FREE_MINUTES || 40);
@@ -72,7 +72,42 @@ async function updateHostParticipants(room, email, change) {
 }
 const listEmails = (m) => ({ owner: unseal(m.ow), cohosts: (m.co || []).map(unseal).filter(Boolean) });
 
+const UUID = /^[0-9a-f-]{36}$/i;
+async function noteUser(req) {
+  const user = await authUser(req);
+  if (!user) throw new Fail('Accounts are not set up on this site yet.', 503);
+  if (!isPro(await getProfile(user.id))) throw new Fail('The note taker is a Pro feature.', 403);
+  return user;
+}
+const noteSetup = (r) => { if (r.missing) throw new Fail('Saved notes need the latest database update (run supabase.sql once).', 503); if (!r.ok) throw new Fail('Could not reach the accounts service.', 502); return r.data; };
+
 const ACTIONS = {
+  // Class notes (note taker transcripts) kept on the host's account. Pro hosts only.
+  async notesave(b, req) {
+    const user = await noteUser(req);
+    const body = String(b.text || '').slice(0, 300000).trim();
+    if (!body) throw new Fail('There are no notes to save.');
+    const row = { user_id: user.id, code: String(b.code || '').slice(0, 20) || null, title: String(b.title || 'Class').replace(/[\r\n]+/g, ' ').slice(0, 120), body, lines: Math.max(0, Math.min(100000, Number(b.lines) || 0)) };
+    const d = noteSetup(await saveNotes(row));
+    return { ok: true, id: d && d[0] && d[0].id };
+  },
+  async noteslist(b, req) {
+    const user = await noteUser(req);
+    return { notes: noteSetup(await listNotes(user.id)) || [] };
+  },
+  async notesget(b, req) {
+    const user = await noteUser(req);
+    if (!UUID.test(String(b.id || ''))) throw new Fail('That note was not found.', 404);
+    const d = noteSetup(await getNotes(user.id, b.id));
+    if (!d || !d[0]) throw new Fail('That note was not found.', 404);
+    return d[0];
+  },
+  async notesdel(b, req) {
+    const user = await noteUser(req);
+    if (!UUID.test(String(b.id || ''))) throw new Fail('That note was not found.', 404);
+    noteSetup(await deleteNotes(user.id, b.id));
+    return { ok: true };
+  },
   // Who am I, and what does my plan allow?
   async me(b, req) {
     const user = await authUser(req);
