@@ -6,6 +6,11 @@
 <title>VT-Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14594b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VT-Room">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="application-name" content="VT-Room">
 <style>
@@ -551,6 +556,8 @@ html:not([data-theme="light"]) #room{--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--m
 .btn:not(.alt):not(.ghost):not(.dng){background:var(--pri)}.btn:not(.alt):not(.ghost):not(.dng):hover{filter:brightness(1.08)}
 :root[data-theme="dark"] .btn:not(.alt):not(.ghost):not(.dng){color:#1a1500}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.alt):not(.ghost):not(.dng){color:#1a1500}}
 
+#pwa{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#14594b;color:#fff;box-shadow:0 10px 30px #0004;max-width:460px;margin:0 auto;font-size:14px}#pwa[hidden]{display:none}#pwa img{width:40px;height:40px;border-radius:10px;flex:none}#pwa div{flex:1;min-width:0;line-height:1.35}#pwa b{display:block}#pwa small{opacity:.85;font-size:12px}#pwa button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:#f2b632;color:#1a1500;flex:none}#pwa .x{background:transparent;color:#fff;padding:6px 8px;font-size:18px}
+#dock .dk.off .dk-icon,#dock .dk.on2 .dk-icon,#dock .dk.leave .dk-icon,#dock .dk.leave:hover .dk-icon{background:#f2b632!important;color:#1a1500!important}#dock .dk.leave:hover .dk-icon{background:#f6c553!important}
 </style>
 </head>
 <body><div class="app" id="app">
@@ -631,6 +638,7 @@ html:not([data-theme="light"]) #room{--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--m
 <section id="sched"><div class="top"><button class="ic" data-a="home" aria-label="Done">‹</button><span class="t">Class scheduled</span></div><div class="body" id="schb"></div></section>
 <div class="toast" id="toast" hidden></div>
 </div>
+<div id="pwa" hidden role="dialog" aria-label="Install VT-Room"><img src="logo-192.png" alt=""><div><b>Install VT-Room</b><small id="pwat">Add it to your device to open it like an app.</small></div><button type="button" id="pwai">Install</button><button type="button" class="x" id="pwax" aria-label="Dismiss">×</button></div>
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1552,5 +1560,20 @@ const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r
 function paint(){const d=dark();document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.innerHTML=d?SUN:MOON;b.title=d?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',b.title)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-toggle]');if(!b)return;e.stopPropagation();R.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(K,R.dataset.theme)}catch{}paint()},true);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);const rm=document.getElementById('room');if(rm)new MutationObserver(paint).observe(rm,{attributes:true,attributeFilter:['class']});paint()})();
+
+/* ---------- install as an app (PWA) ---------- */
+(()=>{if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+ const bar=$('#pwa'),btn=$('#pwai'),txt=$('#pwat');let dp=null;
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+ const gone=()=>{try{return sessionStorage.getItem('pwa-x')==='1'||localStorage.getItem('pwa-done')==='1'}catch{return false}};
+ const show=()=>{if(!standalone()&&!gone())bar.hidden=false};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;btn.hidden=false;txt.textContent='Add it to your device to open it like an app.';setTimeout(show,1500)});
+ addEventListener('appinstalled',()=>{bar.hidden=true;dp=null;try{localStorage.setItem('pwa-done','1')}catch{}toast('VT-Room installed')});
+ btn.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch{}dp=null;bar.hidden=true};
+ $('#pwax').onclick=()=>{bar.hidden=true;try{sessionStorage.setItem('pwa-x','1')}catch{}};
+ if(ios&&!standalone()){btn.hidden=true;txt.textContent='Tap Share, then Add to Home Screen.';setTimeout(show,2000)}
+ window.vtInstall=()=>dp?btn.click():(ios?(txt.textContent='Tap Share, then Add to Home Screen.',bar.hidden=false):toast('Use your browser menu and choose Install app.'));
+})();
 </script>
 </body></html>
