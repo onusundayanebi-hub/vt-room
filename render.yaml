@@ -31,5 +31,7 @@ services:
       # Paystack (Pro plan): dashboard.paystack.com -> Settings -> API keys
       - key: PAYSTACK_SECRET_KEY
         sync: false
+      - key: PAYSTACK_PLAN_CODE_ANNUAL
+        sync: false            # optional: yearly plan code (interval annually); or set PAYSTACK_PRICE_NGN_ANNUAL
       - key: PAYSTACK_PLAN_CODE
         sync: false            # the plan code that starts with PLN_ (or leave blank and set PAYSTACK_PRICE_NGN later)

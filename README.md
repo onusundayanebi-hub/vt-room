@@ -131,3 +131,8 @@ Hosts on a Pro class get a Notes button. It transcribes speech in the browser (W
 Saved notes: the transcript is saved to the host's account when they leave (or press Save to dashboard) and appears under Account > Meetings > Class notes, where the host can download or delete it. Run the updated supabase.sql once to create the class_notes table.
 
 Installable app (PWA): the site has a manifest and service worker, and shows an Install banner when opened. Needs HTTPS (Render provides it).
+
+## Plans, recording and attendance
+- Yearly plan: set PAYSTACK_PLAN_CODE_ANNUAL (a Paystack plan with interval annually) or PAYSTACK_PRICE_NGN_ANNUAL. With it set, upgrading shows a Monthly / Yearly chooser. Without it, only the monthly plan is offered.
+- Recordings are now 1080p (10 Mbps video, 192 kbps audio). Files are larger than before.
+- Attendance shows each participant's email (the address they typed when joining, sent privately to the host) and can be downloaded as CSV.
