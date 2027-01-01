@@ -1,5 +1,5 @@
 // Paystack tells us when a subscription starts, renews, fails or is cancelled. This keeps each plan up to date.
-import { isProPayment, metaOf, periodDays, planInfo, planCodeOf, verifySig } from '../lib/paystack.mjs';
+import { allPlans, matchPlan, metaOf, periodDays, planCodeOf, verifySig } from '../lib/paystack.mjs';
 import { getProfile, profileByCustomer, profileByEmail, upsertProfile } from '../lib/supa.mjs';
 
 async function findProfile(d) {
@@ -20,9 +20,10 @@ export default async (req) => {
   const now = new Date().toISOString();
   try {
     // A payment for the Pro plan went through: first sign-up or a monthly renewal.
-    let plan = null;
-    try { plan = await planInfo(); } catch (e) { console.error('plan lookup failed', e.message); }
-    if (plan && ev.event === 'charge.success' && (metaOf(d).user_id || planCodeOf(d)) && isProPayment(d, plan)) {
+    let plans = [];
+    try { plans = await allPlans(); } catch (e) { console.error('plan lookup failed', e.message); }
+    const plan = ev.event === 'charge.success' ? matchPlan(d, plans) : null;
+    if (plan && (metaOf(d).user_id || planCodeOf(d))) {
       const p = await findProfile(d);
       if (p) {
         const end = new Date(new Date(d.paid_at || Date.now()).getTime() + periodDays(plan.interval) * 86400000).toISOString();
@@ -33,7 +34,7 @@ export default async (req) => {
       }
     }
     // The subscription itself was created: remember its code so the person can manage it later.
-    else if (plan && ev.event === 'subscription.create' && planCodeOf(d) === plan.plan_code) {
+    else if (ev.event === 'subscription.create' && plans.some((x) => x.plan_code === planCodeOf(d))) {
       const p = await findProfile(d);
       if (p) {
         await upsertProfile({

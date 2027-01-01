@@ -1,6 +1,6 @@
 // Starts a Paystack subscription checkout, confirms a payment, or opens the subscription management page.
 import { Fail, json } from '../lib/lk.mjs';
-import { isProPayment, metaOf, paystack, paystackOn, periodDays, planInfo, resetPlan } from '../lib/paystack.mjs';
+import { allPlans, annualOn, matchPlan, metaOf, paystack, paystackOn, periodDays, planInfo, resetPlan } from '../lib/paystack.mjs';
 import { authUser, getProfile, isPro, upsertProfile } from '../lib/supa.mjs';
 
 export default async (req) => {
@@ -17,18 +17,20 @@ export default async (req) => {
       if (isPro(profile) && profile.status !== 'cancelled' && profile.status !== 'non-renewing') throw new Fail('You are already on the Pro plan.', 409);
       // Remember who is paying, so the payment can be matched to this account even if Paystack's messages arrive in any order.
       await upsertProfile({ user_id: user.id, email: user.email.toLowerCase(), updated_at: new Date().toISOString() });
+      const kind = b.plan === 'annual' ? 'annual' : 'monthly';
+      if (kind === 'annual' && !annualOn()) throw new Fail('The yearly plan is not available yet.', 400);
       const start = (plan) => paystack('POST', '/transaction/initialize', {
         email: user.email, amount: plan.amount, currency: plan.currency, plan: plan.plan_code,
         callback_url: `${site}/?upgraded=1`,
-        metadata: { user_id: user.id, cancel_action: `${site}/` },
+        metadata: { user_id: user.id, plan_kind: kind, cancel_action: `${site}/` },
       });
       let t;
-      try { t = await start(await planInfo()); }
+      try { t = await start(await planInfo(kind)); }
       catch (e) {
         // The remembered plan may have been archived or replaced: look it up again once before giving up.
         if (!(e instanceof Fail) || !/plan/i.test(e.message)) throw e;
         resetPlan();
-        t = await start(await planInfo());
+        t = await start(await planInfo(kind));
       }
       return json({ url: t.authorization_url, reference: t.reference });
     }
@@ -40,8 +42,8 @@ export default async (req) => {
       const t = await paystack('GET', `/transaction/verify/${encodeURIComponent(ref)}`);
       if (t.status !== 'success') return json({ status: t.status });
       if (metaOf(t).user_id !== user.id) throw new Fail('That payment belongs to a different account.', 403);
-      const plan = await planInfo();
-      if (!isProPayment(t, plan)) throw new Fail('That payment was not for the Pro plan.', 400);
+      const plan = matchPlan(t, await allPlans());
+      if (!plan) throw new Fail('That payment was not for the Pro plan.', 400);
       const end = new Date(new Date(t.paid_at || Date.now()).getTime() + periodDays(plan.interval) * 86400000);
       const keep = profile && profile.current_period_end && new Date(profile.current_period_end) > end ? profile.current_period_end : end.toISOString();
       await upsertProfile({
