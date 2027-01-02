@@ -142,3 +142,10 @@ The app now opens on the dashboard (lime and deep green design, light and dark).
 
 ## Theme
 App-wide theme is cream and deep green with lime accents. The class room has the reference bottom bar (Leave in orange) and a cream side panel; layout and feature positions are unchanged.
+
+## Latest tweaks
+- Join page (desktop): form on the left, camera preview on the right, aligned.
+- Meeting room follows the light/dark theme; all active/selected toolbar states use one lime colour (Leave stays orange).
+- Insights card: class count removed, card shortened.
+
+- Logo: new VT community logo (in-app, installed app icon, PWA, apple-touch). Browser tab icon: connected-people mark in a dark-to-light green gradient. Animated loader (spinning ring, pulsing logo, floating mark) shows on startup.
