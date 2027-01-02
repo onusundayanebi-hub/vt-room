@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VT-Room</title>
+<meta name="description" content="Live classes, slides and attendance in one place. Teach, train or join a session from any phone, tablet or laptop.">
+<link rel="canonical" href="__ORIGIN__/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VT-Room">
+<meta property="og:title" content="VT-Room – Live classes, slides and attendance in one place"><meta property="og:description" content="Teach, train or join a session from any phone, tablet or laptop.">
+<meta property="og:url" content="__ORIGIN__/"><meta property="og:image" content="__ORIGIN__/logo-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="VT-Room – Live classes, slides and attendance in one place"><meta name="twitter:description" content="Teach, train or join a session from any phone, tablet or laptop."><meta name="twitter:image" content="__ORIGIN__/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -761,7 +767,7 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
 .hm-act{display:flex;gap:8px;align-items:center;margin-left:auto}
 .hm-act .themeb{width:40px;height:40px;border-radius:50%;background:var(--sf);color:var(--ink);border:1px solid var(--ln);display:grid;place-items:center;position:static;box-shadow:none}
 .hm-b1,.hm-b2{font-weight:700;font-size:15px;line-height:1;font-family:inherit;border-radius:999px;padding:13px 20px;cursor:pointer;white-space:nowrap}
-.hm-b1{background:transparent;color:var(--ink);border:1.5px solid #14594b}:root[data-theme="dark"] .hm-b1{border-color:var(--hl)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-b1{border-color:var(--hl)}}
+.hm-b1{display:none!important}.hm-b1x{background:transparent;color:var(--ink);border:1.5px solid #14594b}:root[data-theme="dark"] .hm-b1{border-color:var(--hl)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-b1{border-color:var(--hl)}}
 .hm-b2{background:var(--hl);color:#1a2217;border:1.5px solid var(--hl)}
 .hm-me{display:flex;align-items:center;gap:9px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}
 .hm-me .ph{width:32px;height:32px;border-radius:50%;background:var(--hl);color:#1a2217;display:grid;place-items:center;font-weight:800;overflow:hidden}.hm-me .ph img{width:100%;height:100%;object-fit:cover}
@@ -842,6 +848,15 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
 .hm-nav{border:1.5px solid rgba(20,89,75,.55);box-shadow:0 0 0 3px rgba(20,89,75,.10),0 0 16px 4px rgba(20,89,75,.32),0 8px 26px rgba(20,89,75,.18)}
 :root[data-theme="dark"] .hm-nav{border-color:rgba(190,235,150,.6);box-shadow:0 0 0 3px rgba(190,235,150,.12),0 0 16px 4px rgba(190,235,150,.34),0 8px 26px rgba(190,235,150,.16)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-nav{border-color:rgba(190,235,150,.6);box-shadow:0 0 0 3px rgba(190,235,150,.12),0 0 16px 4px rgba(190,235,150,.34),0 8px 26px rgba(190,235,150,.16)}}
+
+@keyframes flIn{from{opacity:0;transform:translateY(34px) scale(.9) rotate(var(--r,0deg))}}
+@keyframes devIn{from{opacity:0;transform:translateY(26px)}}
+.hm-anim .hm-in .fl{animation:flIn .85s cubic-bezier(.2,.8,.2,1) both}
+.hm-anim .hm-in .fl1{animation-delay:.15s}.hm-anim .hm-in .fl6{animation-delay:.25s}.hm-anim .hm-in .fl4{animation-delay:.3s}.hm-anim .hm-in .fl2{animation-delay:.4s}.hm-anim .hm-in .fl7{animation-delay:.5s}.hm-anim .hm-in .fl3{animation-delay:.6s}.hm-anim .hm-in .fl5{animation-delay:.65s}
+.hm-anim .hm-in .hm-dev{animation:devIn .8s cubic-bezier(.2,.8,.2,1) both}
+.hm-in .fl1{--r:-6deg}.hm-in .fl2{--r:-5deg}.hm-in .fl3{--r:-8deg}.hm-in .fl6{--r:5deg}.hm-in .fl7{--r:-2deg}
+@container (max-width:640px){.hm-in .fl6{--r:-2deg}.hm-in .fl7{--r:2deg}.hm-in .fl3{--r:-1deg}}
+@media(prefers-reduced-motion:reduce){.hm-anim .hm-in .fl,.hm-anim .hm-in .hm-dev{animation:none}}
 @media(min-width:901px){.hm-stage{margin-top:-14px}}
 @media(max-width:1000px){.hm-grid{grid-template-columns:1fr 1fr}.hm-two{grid-template-columns:1fr}}
 @media(max-width:900px){.hm-links{display:none}}.hm-links button{white-space:nowrap}
@@ -850,7 +865,7 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
 </style>
 </head>
 <body><div id="boot" role="status" aria-label="Loading VT-Room"><div class="bl"><i></i><img src="logo-512.png" alt="" width="104" height="104"></div><svg class="bi" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5a2a"/><stop offset="1" stop-color="#9ad93a"/></linearGradient></defs><path fill="url(#bg1)" fill-rule="evenodd" d="M85,303 L85,328 L87,338 L91,350 L103,371 L113,382 L132,396 L152,404 L168,407 L187,407 L199,405 L209,402 L225,394 L240,383 L271,353 L303,385 L317,395 L327,400 L349,406 L372,406 L385,403 L393,400 L411,390 L428,374 L439,358 L445,344 L449,327 L449,302 L445,284 L437,267 L430,257 L416,243 L403,234 L390,228 L367,223 L347,224 L338,226 L322,232 L313,237 L298,248 L271,275 L269,275 L239,245 L226,236 L212,229 L188,223 L168,223 L153,226 L144,229 L130,236 L121,242 L109,253 L99,266 L91,281Z M183,110 L175,112 L167,116 L156,126 L150,137 L148,145 L148,156 L151,167 L155,174 L165,184 L174,189 L182,191 L196,191 L204,189 L212,185 L222,176 L227,168 L230,159 L231,153 L230,142 L227,133 L222,125 L212,116 L201,111Z M358,84 L351,85 L336,91 L330,95 L322,103 L317,110 L312,121 L310,131 L310,143 L312,152 L317,163 L321,169 L330,178 L336,182 L348,187 L358,189 L367,189 L378,187 L388,183 L397,177 L405,169 L409,163 L414,151 L416,133 L414,121 L406,105 L396,95 L379,86 L368,84Z M67,51 L53,65 L45,75 L33,97 L27,116 L24,138 L25,381 L32,407 L40,423 L52,440 L67,455 L89,470 L114,480 L140,484 L203,483 L357,483 L358,484 L366,483 L370,484 L382,483 L397,480 L416,473 L429,466 L444,455 L460,439 L471,423 L479,407 L483,395 L486,381 L487,369 L487,139 L486,127 L483,112 L478,97 L468,78 L458,65 L439,47 L420,35 L400,27 L379,23 L132,23 L119,25 L100,31 L79,42Z M76,61 L88,52 L101,45 L114,40 L127,37 L139,36 L373,36 L397,40 L418,49 L435,61 L448,74 L457,86 L465,101 L471,120 L473,135 L473,369 L470,389 L465,403 L458,417 L450,428 L432,446 L412,459 L395,466 L378,470 L133,470 L116,466 L97,458 L79,446 L61,428 L52,415 L44,398 L39,380 L38,368 L38,137 L40,120 L46,101 L58,80Z "/></svg><div class="bt">VT-ROOM</div></div>
-<script>(function(){var b=document.getElementById('boot'),t=Date.now();function go(){var w=Math.max(0,1100-(Date.now()-t));setTimeout(function(){b.classList.add('gone');setTimeout(function(){b.remove()},600)},w)}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,4000)})()</script>
+<script>(function(){var b=document.getElementById('boot'),t=Date.now();function go(){var w=Math.max(0,1100-(Date.now()-t));setTimeout(function(){if(!window.__hmA){window.__hmA=1;var r=document.documentElement;r.classList.add('hm-anim');setTimeout(function(){r.classList.remove('hm-anim')},2600)}b.classList.add('gone');setTimeout(function(){b.remove()},600)},w)}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,4000)})()</script>
 <div class="app" id="app">
 
 <section id="welcome">
@@ -913,12 +928,12 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
  <div class="hm" id="hm">
   <header class="hm-nav"><button class="hm-brand" data-a="dhome" aria-label="VT-Room home"><img src="logo-512.png" alt=""><span>VT-ROOM</span></button>
    <nav class="hm-links" aria-label="Main"><button data-a="hmgo" data-v="feat">Features</button><button data-a="dclasses">Classes</button><button data-a="hmgo" data-v="plan">Plans</button><button data-a="hmgo" data-v="yc">Your classes</button></nav>
-   <div class="hm-act"><button class="themeb" data-theme-toggle aria-label="Switch theme"></button><button class="hm-b1" id="hmIn" data-a="acct">Sign in</button><button class="hm-b2" id="hmUp" data-a="acct">Create account</button><button class="hm-me" id="hmMe" data-a="dsettings" hidden></button></div></header>
+   <div class="hm-act"><button class="themeb" data-theme-toggle aria-label="Switch theme"></button><button class="hm-b1" id="hmIn" data-a="acct">Sign in</button><button class="hm-b2" id="hmUp" data-a="acct">Sign in</button><button class="hm-me" id="hmMe" data-a="dsettings" hidden></button></div></header>
   <div class="hm-hero"><h1>Live classes, slides and attendance in one place.</h1><p>Teach, train or join a session from any phone, tablet or laptop.</p>
    <div class="hm-cta"><button class="p" data-a="start" data-v="create">Create a Class</button><button class="s" data-a="start" data-v="join">Join a Class</button></div></div>
   <div class="hm-stage"><div class="hm-in">
    <div class="hm-dev"><div class="hm-scr"><div class="hm-sb"><b><img src="logo-512.png" alt="">VT-Room</b><span class="on">Home</span><span>Classes</span><span>Attendance</span><span>Notes</span></div>
-    <div class="hm-mn"><div class="hm-top"><h3>Class is live 👋</h3><div class="u"><i>H</i>Host Name <small style="opacity:.6">HOST</small></div></div>
+    <div class="hm-mn"><div class="hm-top"><h3>VT-Room</h3><div class="u"><i>H</i>Host Name <small style="opacity:.6">HOST</small></div></div>
      <div class="hm-cams"><div class="hm-cam"><img src="cam1.jpg" alt="Participant in a video class" loading="eager"></div><div class="hm-cam"><img src="cam2.jpg" alt="Participant in a video class" loading="eager"></div><div class="hm-cam"><img src="cam3.jpg" alt="Participant in a video class" loading="eager"></div></div>
      <div class="hm-pan"><b>Attendance over time</b><div class="hm-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i><i style="height:96%"></i><i style="height:76%"></i></div></div></div></div></div>
    <div class="fl fl1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M15 17H7V9"/></svg></span>+12 joined</div>
