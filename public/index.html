@@ -745,6 +745,104 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
 @keyframes bootPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes bootFloat{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-6px);opacity:1}}
 @media(prefers-reduced-motion:reduce){#boot .bl i,#boot .bl img,#boot .bi{animation:none}}
+
+/* ---- Landing home (patch13) ---- */
+#dashboard .hm{display:none}
+#dashboard.hmode{padding:0!important;gap:0!important}
+#dashboard.hmode .ns,#dashboard.hmode .nm{display:none}
+#dashboard.hmode .hm{display:block;flex:1;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:18px clamp(14px,3.2vw,44px) 56px;background:var(--bg)}
+.hm{--hk:#121412;--hl:#d8f26a}
+.hm-nav{position:sticky;top:0;z-index:5;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;background:var(--hk);border-radius:999px;padding:7px 8px 7px 14px;box-shadow:0 10px 30px rgba(10,20,10,.18);border:2px solid #0b0d0b}
+.hm-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.12em;font-size:18px;white-space:nowrap;background:none;border:0;cursor:pointer;padding:0}
+.hm-brand img{width:38px;height:38px;border-radius:11px}
+.hm-links{display:flex;gap:6px;margin:0 auto;align-items:center}
+.hm-links button{background:none;border:0;color:#e8eee0;font-weight:600;font-size:15px;line-height:1;font-family:inherit;padding:11px 14px;border-radius:999px;cursor:pointer}
+.hm-links button:hover{background:rgba(255,255,255,.1)}
+.hm-act{display:flex;gap:8px;align-items:center;margin-left:auto}
+.hm-act .themeb{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;border:0;display:grid;place-items:center;position:static;box-shadow:none}
+.hm-b1,.hm-b2{font-weight:700;font-size:15px;line-height:1;font-family:inherit;border-radius:999px;padding:13px 20px;cursor:pointer;white-space:nowrap}
+.hm-b1{background:transparent;color:#fff;border:1.5px solid var(--hl)}
+.hm-b2{background:var(--hl);color:#1a2217;border:1.5px solid var(--hl)}
+.hm-me{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}
+.hm-me .ph{width:32px;height:32px;border-radius:50%;background:var(--hl);color:#1a2217;display:grid;place-items:center;font-weight:800;overflow:hidden}.hm-me .ph img{width:100%;height:100%;object-fit:cover}
+.hm-hero{text-align:center;max-width:860px;margin:clamp(34px,6vw,68px) auto 0}
+.hm-hero h1{font-size:clamp(34px,5.6vw,66px);line-height:1.04;letter-spacing:-.035em;margin:0;font-weight:700;color:var(--ink);text-wrap:balance}
+.hm-hero p{font-size:clamp(15px,1.7vw,18px);color:var(--mu);margin:22px auto 0;max-width:520px;line-height:1.45}
+.hm-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hm-cta button{font-weight:700;font-size:16px;line-height:1;font-family:inherit;padding:18px 30px;border-radius:999px;cursor:pointer;border:1.5px solid var(--hk)}
+.hm-cta .p{background:var(--hk);color:#fff}.hm-cta .s{background:var(--sf);color:var(--ink)}
+:root[data-theme="dark"] .hm-cta .p{background:var(--hl);color:#1a2217;border-color:var(--hl)}
+:root[data-theme="dark"] .hm-cta .s{border-color:var(--ln)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-cta .p{background:var(--hl);color:#1a2217;border-color:var(--hl)}:root:not([data-theme="light"]) .hm-cta .s{border-color:var(--ln)}}
+.hm-stage{container-type:inline-size;max-width:1240px;margin:clamp(34px,5vw,56px) auto 0}
+.hm-in{position:relative;height:31em;font-size:calc(100cqw/62);color:var(--ink)}
+.hm-dev{position:absolute;left:8.5em;right:8.5em;top:3em;bottom:0;background:#0d0f0d;border-radius:1.5em 1.5em 0 0;padding:.8em .8em 0;box-shadow:0 2em 5em rgba(20,40,20,.22);overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
+.hm-scr{background:#f4f5f1;border-radius:1em 1em 0 0;height:100%;display:flex;color:#1a2217;overflow:hidden}
+.hm-sb{white-space:nowrap;width:9em;padding:1em .8em;border-right:1px solid #e4e6dc;display:flex;flex-direction:column;gap:.45em;font-size:.62em}
+.hm-sb b{font-size:1.1em!important;display:flex;align-items:center;gap:.5em;font-size:1.25em;margin-bottom:.8em}.hm-sb b img{width:2em;height:2em;border-radius:.6em}
+.hm-sb span{padding:.9em 1em;border-radius:.9em;color:#6b7366;font-weight:600;font-size:1.05em}.hm-sb span.on{background:#d8f26a;color:#1a2217}
+.hm-mn{flex:1;min-width:0;padding:1em 1.2em;display:flex;flex-direction:column;gap:.8em}
+.hm-top{display:flex;align-items:center;justify-content:space-between}
+.hm-top h3{margin:0;font-size:1.15em;font-weight:700;letter-spacing:-.02em}
+.hm-top .u{display:flex;align-items:center;gap:.5em;background:#fff;border-radius:999px;padding:.3em .9em .3em .3em;font-size:.6em;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}.hm-top .u i{width:2.2em;height:2.2em;border-radius:50%;background:#14594b;color:#d8f26a;display:grid;place-items:center;font-style:normal}
+.hm-cams{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.hm-cam{position:relative;border-radius:.9em;overflow:hidden;aspect-ratio:16/11;background:#223}
+.hm-cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hm-cam.sp{outline:.18em solid #d8f26a;outline-offset:-.18em}
+.hm-cam em{position:absolute;left:.5em;bottom:.5em;font-style:normal;font-size:.56em;font-weight:700;color:#fff;background:rgba(18,22,18,.66);padding:.5em .9em;border-radius:999px;display:flex;gap:.6em;align-items:center}
+.hm-cam em s{width:.9em;height:.9em;border-radius:50%;background:#d8f26a;display:block}
+.hm-pan{flex:1;background:linear-gradient(#f3eefc,#f7f7f3);border-radius:.9em;padding:.8em 1em;font-size:.58em;color:#6b7366;position:relative;min-height:9em}
+.hm-pan b{color:#1a2217;font-size:1.1em}
+.hm-bars{position:absolute;left:1.4em;right:1.4em;bottom:0;height:5.2em;display:flex;align-items:flex-end;gap:1.3em}
+.hm-bars i{flex:1;border-radius:1em 1em 0 0;background:linear-gradient(#8acb4a,#14594b);opacity:.85}
+.fl{position:absolute;background:var(--sf);border-radius:1.3em;box-shadow:0 1.2em 3em rgba(30,50,30,.16),0 .15em .4em rgba(30,50,30,.08);color:var(--ink);font-size:1em}
+.fl .ic{width:1.5em;height:1.5em;border-radius:50%;background:#d8f26a;color:#1a2217;display:grid;place-items:center;flex:none;font-size:.85em}.fl .ic svg{width:60%;height:60%}
+.fl1{left:5em;top:2em;transform:rotate(-6deg);display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em .8em;border-radius:999px;font-weight:700;font-size:1.05em}
+.fl2{left:1.2em;top:15.5em;transform:rotate(-5deg);display:flex;align-items:center;gap:.7em;padding:.8em 1.6em .8em 1em;font-weight:700;font-size:.95em;line-height:1.15}.fl2 small{display:block;font-weight:500;color:var(--mu);font-size:.85em}
+.fl2 .pp{width:2.2em;height:2.2em;border-radius:.6em;background:#14594b;color:#d8f26a;display:grid;place-items:center}.fl2 .pp svg{width:62%;height:62%}
+.fl3{left:2.4em;top:19.6em;width:14.5em;transform:rotate(-8deg);padding:1.2em 1.3em}
+.fl3 .r1{display:flex;gap:.9em;align-items:center}.fl3 .pa{width:3.2em;height:3.2em;border-radius:50%;background:#d8f26a;display:grid;place-items:center;overflow:hidden;flex:none}.fl3 .pa svg{width:100%;height:100%}
+.fl3 b{display:block;font-size:1.25em;letter-spacing:-.02em}.fl3 small{color:var(--mu);font-size:.85em}
+.fl3 .r2{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ln);margin-top:.9em;padding-top:.9em;font-weight:600}.fl3 .r2 span{display:flex;gap:.6em;align-items:center}
+.fl3 .pr{font-weight:800;font-size:.85em;letter-spacing:.05em;color:#14594b;font-style:italic}
+.fl4,.fl5{width:2.9em;height:2.9em;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 .6em 1.6em rgba(0,0,0,.2)}.fl4 svg,.fl5 svg{width:55%;height:55%}
+.fl4{right:9.6em;top:.4em;background:linear-gradient(135deg,#f0562b,#f7892a);border:.25em solid #fff}
+.fl5{right:3.2em;top:16.6em;background:linear-gradient(135deg,#14594b,#34b36a);border:.2em solid #fff}
+.fl6{right:1.2em;top:2.8em;width:11.5em;transform:rotate(5deg);padding:1em 1em .9em}
+.fl6 h4{margin:0 0 .3em;font-size:.82em;font-weight:600;color:var(--ink)}
+.fl6 .nring{width:100%;height:auto;display:block;margin:0 auto}
+.fl6 .lg{display:flex;justify-content:space-between;font-size:.62em;color:var(--mu);font-weight:700;margin-top:.3em}.fl6 .lg span{display:flex;gap:.4em;align-items:center}.fl6 .lg i{width:.9em;height:.9em;border-radius:50%}
+.fl6 .sm{text-align:center;font-size:.55em;color:var(--mu);margin-top:.5em}
+.fl7{right:4.4em;top:18.2em;width:13.4em;transform:rotate(-2deg);padding:1.1em 1.2em 1em}
+.fl7 .pv{display:flex}.fl7 .pv i{width:2.7em;height:2.7em;border-radius:50%;border:.2em solid var(--sf);margin-right:-.7em;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8em}
+.fl7 .r{white-space:nowrap;gap:.6em;font-size:.82em;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ln);margin-top:1em;padding-top:.85em;font-size:1em;color:var(--mu);font-weight:500}.fl7 .r .ic{width:1.7em;height:1.7em;font-size:1em}
+.hm-sec{max-width:1240px;margin:clamp(36px,6vw,70px) auto 0}
+.hm-sec h2{font-size:clamp(24px,3.4vw,38px);letter-spacing:-.03em;margin:0 0 8px;text-align:center}
+.hm-sec>p{color:var(--mu);text-align:center;margin:0 auto 26px;max-width:520px}
+.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hm-f{background:var(--sf);border:1px solid var(--ln);border-radius:26px;padding:22px;box-shadow:var(--sh)}
+.hm-f .fi{width:46px;height:46px;border-radius:15px;background:#d8f26a;color:#1a2217;display:grid;place-items:center;margin-bottom:14px}.hm-f .fi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hm-f h3{margin:0 0 6px;font-size:17px}.hm-f p{margin:0;color:var(--mu);font-size:14px;line-height:1.45}
+.hm-f .tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.05em;background:#14594b;color:#d8f26a;border-radius:999px;padding:3px 8px;vertical-align:2px}
+.hm-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.hm-two .npl{margin:0}
+.hm-yc h3.t{margin:0 0 12px;font-size:20px}
+.hm-foot{max-width:1240px;margin:48px auto 0;text-align:center;color:var(--mu);font-size:13px}
+@container (max-width:860px){.hm-in{height:34em}.hm-dev{left:4em;right:4em}.fl2,.fl1{display:none}.fl3{left:.5em;top:22em}.fl7{right:.6em;top:21em}.fl6{right:.4em}.fl4{right:5em}.fl5{display:none}}
+@container (max-width:640px){
+ .hm-in{height:auto;font-size:15px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 2px}
+ .hm-dev{position:relative;left:auto;right:auto;top:auto;bottom:auto;grid-column:1/-1;border-radius:20px;padding:8px 8px 0;-webkit-mask-image:none;mask-image:none;order:1}
+ .hm-scr{border-radius:14px 14px 0 0;font-size:13px}.hm-sb,.hm-pan{display:none}.hm-mn{padding:12px}.hm-top h3{font-size:16px}.hm-top .u{font-size:10px}
+ .hm-cams{grid-template-columns:1fr 1fr}.hm-cam:nth-child(3){display:none}.hm-cam em{font-size:10px}
+ .fl{position:relative;left:auto!important;right:auto!important;top:auto!important;font-size:14px}
+ .fl1,.fl2,.fl4,.fl5{display:none}
+ .fl6{order:2;width:auto;transform:rotate(-2deg)}.fl7{order:3;width:auto;transform:rotate(2deg)}
+ .fl3{order:4;grid-column:1/-1;width:auto;transform:rotate(-1deg)}
+}
+@media(max-width:1000px){.hm-grid{grid-template-columns:1fr 1fr}.hm-two{grid-template-columns:1fr}}
+@media(max-width:900px){.hm-links{display:none}}.hm-links button{white-space:nowrap}
+@media(max-width:760px){.hm-brand span{display:none}.hm-b1{display:none}.hm-nav{padding:6px 7px 6px 10px}}
+@media(max-width:480px){.hm-grid{grid-template-columns:1fr}.hm-cta button{flex:1 1 150px;padding:17px 18px}.hm-me span.n{display:none}.hm-me{padding:5px}}
 </style>
 </head>
 <body><div id="boot" role="status" aria-label="Loading VT-Room"><div class="bl"><i></i><img src="logo-512.png" alt="" width="104" height="104"></div><svg class="bi" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5a2a"/><stop offset="1" stop-color="#9ad93a"/></linearGradient></defs><path fill="url(#bg1)" fill-rule="evenodd" d="M85,303 L85,328 L87,338 L91,350 L103,371 L113,382 L132,396 L152,404 L168,407 L187,407 L199,405 L209,402 L225,394 L240,383 L271,353 L303,385 L317,395 L327,400 L349,406 L372,406 L385,403 L393,400 L411,390 L428,374 L439,358 L445,344 L449,327 L449,302 L445,284 L437,267 L430,257 L416,243 L403,234 L390,228 L367,223 L347,224 L338,226 L322,232 L313,237 L298,248 L271,275 L269,275 L239,245 L226,236 L212,229 L188,223 L168,223 L153,226 L144,229 L130,236 L121,242 L109,253 L99,266 L91,281Z M183,110 L175,112 L167,116 L156,126 L150,137 L148,145 L148,156 L151,167 L155,174 L165,184 L174,189 L182,191 L196,191 L204,189 L212,185 L222,176 L227,168 L230,159 L231,153 L230,142 L227,133 L222,125 L212,116 L201,111Z M358,84 L351,85 L336,91 L330,95 L322,103 L317,110 L312,121 L310,131 L310,143 L312,152 L317,163 L321,169 L330,178 L336,182 L348,187 L358,189 L367,189 L378,187 L388,183 L397,177 L405,169 L409,163 L414,151 L416,133 L414,121 L406,105 L396,95 L379,86 L368,84Z M67,51 L53,65 L45,75 L33,97 L27,116 L24,138 L25,381 L32,407 L40,423 L52,440 L67,455 L89,470 L114,480 L140,484 L203,483 L357,483 L358,484 L366,483 L370,484 L382,483 L397,480 L416,473 L429,466 L444,455 L460,439 L471,423 L479,407 L483,395 L486,381 L487,369 L487,139 L486,127 L483,112 L478,97 L468,78 L458,65 L439,47 L420,35 L400,27 L379,23 L132,23 L119,25 L100,31 L79,42Z M76,61 L88,52 L101,45 L114,40 L127,37 L139,36 L373,36 L397,40 L418,49 L435,61 L448,74 L457,86 L465,101 L471,120 L473,135 L473,369 L470,389 L465,403 L458,417 L450,428 L432,446 L412,459 L395,466 L378,470 L133,470 L116,466 L97,458 L79,446 L61,428 L52,415 L44,398 L39,380 L38,368 L38,137 L40,120 L46,101 L58,80Z "/></svg><div class="bt">VT-ROOM</div></div>
@@ -808,6 +906,29 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
   <div class="nfoot"><button class="themeb" data-theme-toggle aria-label="Switch theme"></button><button class="ni" id="nOut" data-a="signout" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button></div>
  </aside>
  <div class="nm"><div id="renb" class="upg" hidden></div><div id="dcontent"></div></div>
+ <div class="hm" id="hm">
+  <header class="hm-nav"><button class="hm-brand" data-a="dhome" aria-label="VT-Room home"><img src="logo-512.png" alt=""><span>VT-ROOM</span></button>
+   <nav class="hm-links" aria-label="Main"><button data-a="hmgo" data-v="feat">Features</button><button data-a="dclasses">Classes</button><button data-a="hmgo" data-v="plan">Plans</button><button data-a="hmgo" data-v="yc">Your classes</button></nav>
+   <div class="hm-act"><button class="themeb" data-theme-toggle aria-label="Switch theme"></button><button class="hm-b1" id="hmIn" data-a="acct">Sign in</button><button class="hm-b2" id="hmUp" data-a="acct">Create account</button><button class="hm-me" id="hmMe" data-a="dsettings" hidden></button></div></header>
+  <div class="hm-hero"><h1>Live classes, slides and attendance in one place.</h1><p>Teach, train or join a session from any phone, tablet or laptop.</p>
+   <div class="hm-cta"><button class="p" data-a="start" data-v="create">Create a Class</button><button class="s" data-a="start" data-v="join">Join a Class</button></div></div>
+  <div class="hm-stage"><div class="hm-in">
+   <div class="hm-dev"><div class="hm-scr"><div class="hm-sb"><b><img src="logo-512.png" alt="">VT-Room</b><span class="on">Home</span><span>Classes</span><span>Attendance</span><span>Notes</span></div>
+    <div class="hm-mn"><div class="hm-top"><h3>Class is live 👋</h3><div class="u"><i>A</i>Amina <small style="opacity:.6">HOST</small></div></div>
+     <div class="hm-cams"><div class="hm-cam"><img src="cam1.jpg" alt="Participant in a video class" loading="eager"></div><div class="hm-cam"><img src="cam2.jpg" alt="Participant in a video class" loading="eager"></div><div class="hm-cam"><img src="cam3.jpg" alt="Participant in a video class" loading="eager"></div></div>
+     <div class="hm-pan"><b>Attendance over time</b><div class="hm-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i><i style="height:96%"></i><i style="height:76%"></i></div></div></div></div></div>
+   <div class="fl fl1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M15 17H7V9"/></svg></span>+12 joined</div>
+   <div class="fl fl2"><span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><div>Slides<small>Presenting now</small></div></div>
+   <div class="fl fl3"><div class="r1"><span class="pa"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pbd8f26a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f26a"/><stop offset="1" stop-color="#a7cc4a"/></linearGradient></defs><rect width="160" height="110" fill="url(#pbd8f26a)"/><rect x="0" y="82" width="160" height="28" fill="rgba(0,0,0,.08)"/><path d="M30 110c0-26 20-38 50-38s50 12 50 38z" fill="#14594b"/><rect x="71" y="58" width="18" height="18" rx="6" fill="#e3b08a"/><ellipse cx="80" cy="44" rx="21" ry="24" fill="#e3b08a"/><path d="M58 42c-2-22 14-30 26-28 14 2 20 14 16 30-4-10-10-14-20-14-10 0-16 4-22 12z" fill="#2a1c14"/><circle cx="73" cy="46" r="2" fill="#2b2118"/><circle cx="87" cy="46" r="2" fill="#2b2118"/><path d="M74 56q6 5 12 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><div><b>Amina Yusuf</b><small>Host · Intro to Biology</small></div></div><div class="r2"><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Join class</span><span class="pr">PRO</span></div></div>
+   <div class="fl fl4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></div><div class="fl fl5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+   <div class="fl fl6"><h4>Class activity</h4><div id="hmPie"></div><div class="lg" id="hmLg"></div><div class="sm" id="hmSm"></div></div>
+   <div class="fl fl7"><div class="pv"><i style="background:#a7b8f0">C</i><i style="background:#f3c878">F</i><i style="background:#9ee0c0">N</i><i style="background:#f4a6a0">+</i></div><div class="r"><span>Connect with people</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg></span></div></div>
+  </div></div>
+  <div class="hm-sec" id="hmYc" hidden><div class="hm-yc"><h3 class="t">Your classes</h3><div id="hmCls"></div></div></div>
+  <div class="hm-sec" id="hmFeat"><h2>Everything a class needs</h2><p>Built for teachers, trainers and learners.</p><div class="hm-grid"><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM19 10l3-2v8l-3-2"/></svg></div><h3>Live video classes</h3><p>Sharp camera and audio for every participant, in a gallery or speaker view, on phone, tablet or laptop.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v11H4zM12 15v5M8 20h8"/></svg></div><h3>Present and share screen</h3><p>Present your slides, share your screen, and switch between them without leaving the room.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></div><h3>Whiteboard and annotation</h3><p>Draw, highlight and write over slides or a blank board with the full set of annotation tools.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><h3>Attendance with emails</h3><p>Every join is logged with name and email, ready to download as a CSV when class ends.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16M8 14h3"/></svg></div><h3>Schedule classes</h3><p>Start now or pick a date and time, set the duration and send a calendar invite and link.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Class notes<span class=tag>PRO</span></h3><p>A note taker listens, transcribes and saves to your dashboard for download.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM10 9l5 3-5 3z"/></svg></div><h3>Recording in HD<span class=tag>PRO</span></h3><p>Record your class in up to 1080p with clear audio and keep it for later.</p></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></div><h3>Install as an app</h3><p>Add VT-Room to your home screen or desktop and open it like any other app.</p></div></div></div>
+  <div class="hm-sec" id="hmPlan"><div class="hm-two"><div id="hmPl"></div><div class="hm-f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Ready when you are</h3><p>Create a class in under a minute, share the link or code, and start teaching. Joining takes a code, a name and an email.</p><div class="hm-cta" style="justify-content:flex-start;margin-top:18px"><button class="p" data-a="start" data-v="create" style="padding:14px 22px;font-size:15px">Create a Class</button><button class="s" data-a="start" data-v="join" style="padding:14px 22px;font-size:15px">Join a Class</button></div></div></div></div>
+  <div class="hm-foot">VT-Room – Virtual Training Room</div>
+ </div>
 </section>
 
 <section id="acct"><div class="top"><button class="ic" data-a="back" aria-label="Back">‹</button><span class="t">Dashboard</span></div><div class="body" id="acb"></div><input type="file" id="avf" accept="image/*" hidden></section>
@@ -1332,11 +1453,26 @@ function dashProfile2(){const pro=ACC&&ACC.plan==='pro';
  if(!ACC)return `<div class="nwho"><div class="nav"><span class="ph"><img src="logo-512.png" alt="" style="width:100%;height:100%"></span></div><div><h1>Welcome to VT-Room</h1><div class="nmail">Live classes, slides and attendance in one place.</div><button type="button" class="nsignin" data-a="acct">Sign in or create account</button></div></div>`;
  const av=myAvatar()?`<img class="ph" src="${esc(myAvatar())}" alt="">`:`<span class="ph">${esc((ACC.name||ACC.email||'V').slice(0,1).toUpperCase())}</span>`;
  return `<div class="nwho"><button type="button" class="nav" data-a="dprofile" aria-label="My profile" style="border:0;background:none;padding:0;cursor:pointer">${av}<span class="nbd"><span style="color:#f2b632">★</span>${pro?'Pro':'Free'}</span></button><div><h1>${esc(ACC.name||ACC.email.split('@')[0])}</h1><div class="nmail">${NI.mail}<span>${esc(ACC.email)}</span></div></div></div>`}
+
+function renderHome(all,live,up,past){
+ const $i=$('#hmIn'),$u=$('#hmUp'),me=$('#hmMe');if(!$i)return;
+ $i.hidden=$u.hidden=!!ACC;me.hidden=!ACC;
+ if(ACC){const a=myAvatar(),nm=esc((ACC.name||ACC.email.split('@')[0]).split(' ')[0]);me.innerHTML=`<span class="ph">${a?`<img src="${esc(a)}" alt="">`:esc((ACC.name||ACC.email||'V').slice(0,1).toUpperCase())}</span><span class="n">${nm} · ${ACC.plan==='pro'?'Pro':'Free'}</span>`}
+ const L=ACC?live.length:1,U=ACC?up.length:3,C=ACC?past.length:8;
+ $('#hmPie').innerHTML=pieSVG(L,U,C);
+ $('#hmLg').innerHTML=`<span><i style="background:#5db36a"></i>${C}</span><span><i style="background:#f2c832"></i>${U}</span><span><i style="background:#f0562b"></i>${L}</span>`;
+ $('#hmSm').textContent=ACC?'Completed · Upcoming · Live':'Completed · Upcoming · Live';
+ const yc=$('#hmYc'),list=live.concat(up);yc.hidden=!ACC;
+ if(ACC)$('#hmCls').innerHTML=DASH.loading&&!DASH.classes?'<div class="nempty">Loading your classes…</div>':list.length?list.map(nCard).join(''):'<div class="nempty"><b>No classes yet</b>Your live and scheduled classes appear here.</div>';
+ const pro=ACC&&ACC.plan==='pro',lim=(ACC&&ACC.limitMin)||(CFG&&CFG.freeMinutes)||40;
+ $('#hmPl').innerHTML=`<div class="npl"><span class="pi">${NI.star}</span><div><b>${pro?'Pro plan':'Free plan'}</b><small>${pro?'Unlimited class time':'Longest class '+lim+' min'}${pro&&ACC.periodEnd?' · '+(ACC.ending?'ends ':'renews ')+new Date(ACC.periodEnd).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}</small></div>${!ACC?'<button type="button" class="nb" data-a="acct">Sign in</button>':pro?'<button type="button" class="nb" data-a="portal">Manage plan</button>':'<button type="button" class="nb" data-a="upgrade">Upgrade to Pro</button>'}</div>`}
 function renderDashboard(){
  const c=$('#dcontent');if(!c)return;
  if(ACC&&!DASH.classes&&!DASH.loading&&Date.now()-DTRY>15000){DTRY=Date.now();dashLoad(true)}
  const all=ACC?(DASH.classes||[]):[],live=all.filter(x=>x.status==='live'||x.status==='open'),up=all.filter(x=>x.status==='scheduled'),past=all.filter(x=>x.status==='ended');
  [['nHome','home'],['nCls','classes']].forEach(([i,v])=>{const e=$('#'+i);if(e)e.classList.toggle('active',DV===v)});{const o=$('#nOut');if(o)o.hidden=!ACC}
+ {const d=$('#dashboard');if(d)d.classList.toggle('hmode',DV==='home')}
+ if(DV==='home'){renderHome(all,live,up,past);return}
  const head=`<div class="npc">${dashProfile2()}<div class="nchart">${pieLeg(live.length,up.length,past.length)}${pieSVG(live.length,up.length,past.length)}</div></div>`;
  const busy=ACC&&DASH.loading&&!DASH.classes;
  if(DV==='classes'&&ACC){
@@ -1369,6 +1505,7 @@ const clsInfo=c=>{const x=findCls(c);return x&&{code:x.code,title:x.title,starts
 const myName=()=>{const n=(ACC.name||ACC.email.split('@')[0]).slice(0,100);return n.length<2?n+' ':n};
 Object.assign(A,{
 
+ hmgo(v){const e=$('#hm'+({feat:'Feat',plan:'Plan',yc:'Yc'}[v]));if(e&&!e.hidden)e.scrollIntoView({behavior:'smooth',block:'start'});else if(v==='yc')A.acct()},
  dhome(){DV='home';renderDashboard();show('dashboard')},
  kmenu(v){const k=[...document.querySelectorAll('.nkb')].find(x=>x.querySelector('[data-a=kmenu]').dataset.v===v);document.querySelectorAll('.nkb.open').forEach(x=>{if(x!==k)x.classList.remove('open')});if(k)k.classList.toggle('open')},
  nslide(v){NS=v==='p'?(NS+2)%3:v==='n'?(NS+1)%3:+v;renderDashboard()},

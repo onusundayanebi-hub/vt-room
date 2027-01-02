@@ -1,7 +1,7 @@
 // VT-Room service worker: makes the app installable and lets the shell open offline.
 // Live video and every API call always go straight to the network and are never cached.
 const V = 'vt-room-v2';
-const SHELL = ['/', 'logo.svg', 'favicon.svg', 'logo-192.png', 'logo-512.png', 'manifest.webmanifest'];
+const SHELL = ['/', 'logo.svg', 'favicon.svg', 'logo-192.png', 'logo-512.png', 'cam1.jpg', 'cam2.jpg', 'cam3.jpg', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
