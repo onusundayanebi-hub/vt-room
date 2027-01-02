@@ -136,3 +136,9 @@ Installable app (PWA): the site has a manifest and service worker, and shows an 
 - Yearly plan: set PAYSTACK_PLAN_CODE_ANNUAL (a Paystack plan with interval annually) or PAYSTACK_PRICE_NGN_ANNUAL. With it set, upgrading shows a Monthly / Yearly chooser. Without it, only the monthly plan is offered.
 - Recordings are now 1080p (10 Mbps video, 192 kbps audio). Files are larger than before.
 - Attendance shows each participant's email (the address they typed when joining, sent privately to the host) and can be downloaded as CSV.
+
+## Dashboard and class creation design
+The app now opens on the dashboard (lime and deep green design, light and dark). Home shows the profile card with the Completed / Upcoming / Live Now pie, Insights, plan card and Manage Class/Meeting; Classes shows the pie with every class and its date; Settings opens the account page. Class creation uses the same card design (workflow unchanged).
+
+## Theme
+App-wide theme is cream and deep green with lime accents. The class room has the reference bottom bar (Leave in orange) and a cream side panel; layout and feature positions are unchanged.
