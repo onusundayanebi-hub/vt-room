@@ -509,9 +509,9 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
 .dplan .dtag.wr{background:var(--wr-s)!important;color:var(--wr)!important}.dplan .dpl-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:var(--mu)}.dplan .dpl-row b{color:var(--ink)}
 .dplan .dbar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:14px}.dplan .dbar i{display:block;height:100%;background:var(--wr)}.dplan.pro .dbar i{background:var(--ok)}
 .dplan .dbtn{width:100%;display:flex;justify-content:center;align-items:center;gap:8px}
-html:not([data-theme="light"]) #room{--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--mu:#8fa8a0;--ln:#24413a;--soft:#1a342e;--btn:#f2b632;--bi:#1a1500;--er:#ff8a80;--ch:#9be3c0;color-scheme:dark}
+
 .dhero .dbtn:not(.light){background:#f2b632;color:#1a1500}
-#dock .dk[data-a=hand].on2 .dk-icon{background:#f2b632!important;color:#1a1500!important}
+#dock .dk[data-a=hand].on2 .dk-icon{background:#d8f26a!important;color:#1a2217!important}
 /* centred bottom bar, people avatars */
 #dock .dock-actions{justify-content:center!important;gap:10px!important}
 #dock .dk{flex:0 0 98px!important;max-width:none!important;white-space:nowrap}
@@ -558,7 +558,7 @@ html:not([data-theme="light"]) #room{--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--m
 :root[data-theme="dark"] .btn:not(.alt):not(.ghost):not(.dng){color:#1a1500}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.alt):not(.ghost):not(.dng){color:#1a1500}}
 
 #pwa{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#14594b;color:#fff;box-shadow:0 10px 30px #0004;max-width:460px;margin:0 auto;font-size:14px}#pwa[hidden]{display:none}#pwa img{width:40px;height:40px;border-radius:10px;flex:none}#pwa div{flex:1;min-width:0;line-height:1.35}#pwa b{display:block}#pwa small{opacity:.85;font-size:12px}#pwa button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:#f2b632;color:#1a1500;flex:none}#pwa .x{background:transparent;color:#fff;padding:6px 8px;font-size:18px}
-#dock .dk.off .dk-icon,#dock .dk.on2 .dk-icon,#dock .dk.leave .dk-icon,#dock .dk.leave:hover .dk-icon{background:#f2b632!important;color:#1a1500!important}#dock .dk.leave:hover .dk-icon{background:#f6c553!important}
+#dock .dk.off .dk-icon,#dock .dk.on2 .dk-icon,#dock .dk.leave .dk-icon,#dock .dk.leave:hover .dk-icon{background:#d8f26a!important;color:#1a2217!important}
 .pmodal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:#0008}.pmodal[hidden]{display:none}.pbox{width:100%;max-width:400px;background:var(--sf);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 60px #0006}.pbox h3{margin:0 0 4px;font-size:20px}
 .po{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:14px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;margin-bottom:10px}.po[aria-checked=true]{border-color:#f2b632;background:color-mix(in srgb,#f2b632 14%,var(--sf))}.po i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mu);flex:none}.po[aria-checked=true] i{border-color:#f2b632;background:radial-gradient(#f2b632 45%,transparent 50%)}.po b{display:block}.po small{color:var(--mu)}.po em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;background:#f2b632;color:#1a1500;border-radius:999px;padding:3px 9px;white-space:nowrap}
 
@@ -671,7 +671,7 @@ html:not([data-theme="light"]) #room{--bg:#0b1916;--sf:#132823;--ink:#eaf3ef;--m
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f140d;--sf:#192116;--sf2:#212b1d;--soft:#252f20;--ink:#eef4e6;--mu:#9aa78f;--ln:#2a3525;--btn:#d8f26a;--bi:#1a2217;--pri:#d8f26a;--pri-s:#2a3522;--er:#ff8a6b;--ch:#d8f26a;--sh:0 12px 34px rgba(0,0,0,.35)}}
 .btn{background:var(--btn);color:var(--bi)}.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 /* class room: deep green stage (always dark, like the reference), lime accents */
-html:not([data-theme="light"]) #room,:root[data-theme="light"] #room{--bg:#1a2616;--sf:#223020;--ink:#eef4e6;--mu:#a2b296;--ln:#34462d;--soft:#2b3b27;--btn:#d8f26a;--bi:#1a2217;--er:#ff8a6b;--ch:#d8f26a;color-scheme:dark;background:var(--bg);color:var(--ink)}
+#room{background:var(--bg);color:var(--ink)}
 /* bottom bar: icon over label, no tiles; active = lime tile; Leave = orange pill at the end of the row */
 #dock{background:var(--sf)!important;border-top:1px solid var(--ln)!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))!important}
 #dock .dk{color:var(--ink)!important;font-size:12.5px;font-weight:600;gap:5px;max-width:120px;border-radius:14px}
@@ -688,18 +688,18 @@ html:not([data-theme="light"]) #room,:root[data-theme="light"] #room{--bg:#1a261
 .tb,.pill{border-radius:12px}.tb{background:var(--sf);border-color:var(--ln)}#notb[aria-pressed=true],#recb[aria-pressed=true]{background:var(--lime);color:#1a2217;border-color:var(--lime)}
 /* side panel: cream panel with white rounded cards when the panel sits beside the stage */
 @container app (min-width:820px){
- #room:not([data-layout=gallery]):not([data-layout=speaker]) #side{--bg:#f7f6f1;--sf:#ffffff;--ink:#1a2217;--mu:#6b7366;--ln:#e7e6db;--soft:#ecebdf;--btn:#2b3a26;--bi:#fff;background:#f7f6f1!important;color:var(--ink);border-left:0;padding:14px 12px;gap:12px}
+ #room:not([data-layout=gallery]):not([data-layout=speaker]) #side{background:var(--bg)!important;color:var(--ink);border-left:0;padding:14px 12px;gap:12px}
  #room:not([data-layout=gallery]):not([data-layout=speaker]) #tiles{padding:0}
- #sh.on{background:#f7f6f1!important;padding:12px;box-sizing:border-box;--ink:#1a2217;--mu:#6b7366;--ln:#e7e6db;--soft:#ecebdf;--sf:#fff;--bg:#f7f6f1;--btn:#2b3a26;--bi:#fff;color:#1a2217}
- #sh.on #shb{background:#fff;color:#1a2217;border:1px solid #e7e6db;border-radius:26px;box-shadow:0 12px 34px rgba(48,58,24,.09);padding:18px 18px 20px;height:auto;max-height:100%;box-sizing:border-box}
+ #sh.on{background:var(--bg)!important;padding:12px;box-sizing:border-box;color:var(--ink)}
+ #sh.on #shb{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:26px;box-shadow:0 12px 34px rgba(48,58,24,.09);padding:18px 18px 20px;height:auto;max-height:100%;box-sizing:border-box}
  #sh.on #shb h4{font-size:19px;font-weight:800}
  #sh.on{align-items:flex-start!important}#sh.on #shb{width:100%}#sh.on #shb *{box-sizing:border-box}#sh.on #shb input,#sh.on #shb textarea,#sh.on #shb select{min-width:0;max-width:100%}
- #sh.on #shb input,#sh.on #shb textarea,#sh.on #shb select{background:#f7f6f1;color:#1a2217;border:1px solid #e7e6db;border-radius:14px}
- #sh.on #shb .btn{background:#d8f26a;color:#1a2217;border:0}#sh.on #shb .btn.alt{background:transparent;border:1.5px solid #1a2217}
- #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb{background:#fff;border:1px solid var(--ln);border-radius:26px;box-shadow:0 12px 34px rgba(48,58,24,.09);padding:18px 18px 20px;height:auto;max-height:100%}
+ #sh.on #shb input,#sh.on #shb textarea,#sh.on #shb select{background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:14px}
+ #sh.on #shb .btn{background:#d8f26a;color:#1a2217;border:0}#sh.on #shb .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+ #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb{background:var(--sf);border:1px solid var(--ln);border-radius:26px;box-shadow:0 12px 34px rgba(48,58,24,.09);padding:18px 18px 20px;height:auto;max-height:100%}
  #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb h4{font-size:19px;font-weight:800}
  #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb .btn{background:var(--lime);color:#1a2217;border:0}
- #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb .btn.alt{background:transparent;color:#1a2217;border:1.5px solid #1a2217}
+ #room:not([data-layout=gallery]):not([data-layout=speaker]) #shb .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 }
 .tile{border-radius:20px}.tile small{border-radius:0 14px 0 0;left:0;bottom:0;padding:5px 12px 5px 9px;font-size:12px;background:rgba(18,28,14,.78)}
 /* sheets (chat, people, more...) on phones and in gallery layouts */
@@ -710,12 +710,49 @@ html:not([data-theme="light"]) #room,:root[data-theme="light"] #room{--bg:#1a261
 :root[data-theme="dark"] #dashboard,:root[data-theme="dark"] #start{--pri:#d8f26a}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.alt):not(.ghost):not(.dng){color:#1a2217}:root:not([data-theme="light"]) #dashboard,:root:not([data-theme="light"]) #start{--pri:#d8f26a}}
 #dashboard .btn:not(.alt):not(.ghost):not(.dng),#start .btn:not(.alt):not(.ghost):not(.dng){background:var(--pri)}
+
+/* ===== room follows the adaptive theme; uniform dock state colour; shorter Insights card; join page two columns ===== */
+#room{--bg:#f7f6f1;--sf:#ffffff;--ink:#1a2217;--mu:#6b7366;--ln:#e7e6db;--soft:#ecebdf;--btn:#2b3a26;--bi:#ffffff;--er:#b42318;--ch:#5d7a0a;color-scheme:light}
+:root[data-theme="dark"] #room{--bg:#1a2616;--sf:#223020;--ink:#eef4e6;--mu:#a2b296;--ln:#34462d;--soft:#2b3b27;--btn:#d8f26a;--bi:#1a2217;--er:#ff8a6b;--ch:#d8f26a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #room{--bg:#1a2616;--sf:#223020;--ink:#eef4e6;--mu:#a2b296;--ln:#34462d;--soft:#2b3b27;--btn:#d8f26a;--bi:#1a2217;--er:#ff8a6b;--ch:#d8f26a;color-scheme:dark}}
+#dock .dk,#dock .dk.on2,#dock .dk.off{color:var(--ink)!important}
+#dock .dk.on2 .dk-icon,#dock .dk.off .dk-icon,#dock .dk[aria-pressed=true] .dk-icon{background:#d8f26a!important;color:#1a2217!important}
+#notb[aria-pressed=true],#recb[aria-pressed=true]{background:#d8f26a;color:#1a2217;border-color:#d8f26a}
+.nins{min-height:0;padding:26px 32px 28px;border-radius:38px}.nins .ntx{margin-top:18px;font-size:26px}
+@media(max-width:820px){.nins{padding:22px 22px 24px;border-radius:30px}.nins .ntx{font-size:21px}}
+@media(min-width:900px){
+ #start:has(#jf:not([hidden])) .body{max-width:1180px}
+ #jf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;align-items:start;align-content:start;max-width:none}
+ #jf>*{grid-column:1}
+ #jf>#chk{grid-column:2;grid-row:1/8;align-self:stretch;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-radius:28px;box-shadow:var(--sh);padding:22px}
+ #jf>#chk #pv{flex:1;aspect-ratio:auto;min-height:300px;border-radius:20px}
+ #jf>#chk .lvl{flex:none}
+ #jf .foot{margin-top:6px}
+}
+
+#boot{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#f7f6f1;transition:opacity .45s ease,visibility .45s}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #boot{background:#1a2616}}
+:root[data-theme="dark"] #boot{background:#1a2616}
+#boot.gone{opacity:0;visibility:hidden}
+#boot .bl{position:relative;width:132px;height:132px;display:grid;place-items:center}
+#boot .bl img{width:104px;height:104px;border-radius:26px;animation:bootPulse 1.8s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(20,60,20,.35))}
+#boot .bl i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,#1c5a2a 75%,#9ad93a 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:bootSpin 1.2s linear infinite}
+#boot .bi{width:46px;height:46px;animation:bootFloat 1.6s ease-in-out infinite}
+#boot .bt{font:700 15px/1 system-ui,sans-serif;letter-spacing:.14em;color:#1a2217;opacity:.7}
+:root[data-theme="dark"] #boot .bt{color:#eef4e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #boot .bt{color:#eef4e6}}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@keyframes bootPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes bootFloat{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){#boot .bl i,#boot .bl img,#boot .bi{animation:none}}
 </style>
 </head>
-<body><div class="app" id="app">
+<body><div id="boot" role="status" aria-label="Loading VT-Room"><div class="bl"><i></i><img src="logo-512.png" alt="" width="104" height="104"></div><svg class="bi" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5a2a"/><stop offset="1" stop-color="#9ad93a"/></linearGradient></defs><path fill="url(#bg1)" fill-rule="evenodd" d="M85,303 L85,328 L87,338 L91,350 L103,371 L113,382 L132,396 L152,404 L168,407 L187,407 L199,405 L209,402 L225,394 L240,383 L271,353 L303,385 L317,395 L327,400 L349,406 L372,406 L385,403 L393,400 L411,390 L428,374 L439,358 L445,344 L449,327 L449,302 L445,284 L437,267 L430,257 L416,243 L403,234 L390,228 L367,223 L347,224 L338,226 L322,232 L313,237 L298,248 L271,275 L269,275 L239,245 L226,236 L212,229 L188,223 L168,223 L153,226 L144,229 L130,236 L121,242 L109,253 L99,266 L91,281Z M183,110 L175,112 L167,116 L156,126 L150,137 L148,145 L148,156 L151,167 L155,174 L165,184 L174,189 L182,191 L196,191 L204,189 L212,185 L222,176 L227,168 L230,159 L231,153 L230,142 L227,133 L222,125 L212,116 L201,111Z M358,84 L351,85 L336,91 L330,95 L322,103 L317,110 L312,121 L310,131 L310,143 L312,152 L317,163 L321,169 L330,178 L336,182 L348,187 L358,189 L367,189 L378,187 L388,183 L397,177 L405,169 L409,163 L414,151 L416,133 L414,121 L406,105 L396,95 L379,86 L368,84Z M67,51 L53,65 L45,75 L33,97 L27,116 L24,138 L25,381 L32,407 L40,423 L52,440 L67,455 L89,470 L114,480 L140,484 L203,483 L357,483 L358,484 L366,483 L370,484 L382,483 L397,480 L416,473 L429,466 L444,455 L460,439 L471,423 L479,407 L483,395 L486,381 L487,369 L487,139 L486,127 L483,112 L478,97 L468,78 L458,65 L439,47 L420,35 L400,27 L379,23 L132,23 L119,25 L100,31 L79,42Z M76,61 L88,52 L101,45 L114,40 L127,37 L139,36 L373,36 L397,40 L418,49 L435,61 L448,74 L457,86 L465,101 L471,120 L473,135 L473,369 L470,389 L465,403 L458,417 L450,428 L432,446 L412,459 L395,466 L378,470 L133,470 L116,466 L97,458 L79,446 L61,428 L52,415 L44,398 L39,380 L38,368 L38,137 L40,120 L46,101 L58,80Z "/></svg><div class="bt">VT-ROOM</div></div>
+<script>(function(){var b=document.getElementById('boot'),t=Date.now();function go(){var w=Math.max(0,1100-(Date.now()-t));setTimeout(function(){b.classList.add('gone');setTimeout(function(){b.remove()},600)},w)}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,4000)})()</script>
+<div class="app" id="app">
 
 <section id="welcome">
- <div class="board"><div class="mark serif"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px">VT-Room</div><button class="acctb" id="acctb" data-a="acct" hidden>Sign in</button>
+ <div class="board"><div class="mark serif"><img src="logo-512.png" alt="" width="30" height="30" style="border-radius:8px">VT-Room</div><button class="acctb" id="acctb" data-a="acct" hidden>Sign in</button>
   <div class="tiles2" aria-hidden="true"><div class="t2 s" style="background:#f2b632">AY</div><div class="t2" style="background:#8fb8ff">CO</div><div class="t2" style="background:#9be3c0">FB</div><div class="t2" style="background:#f5a3a3">NE</div></div></div>
  <div class="sheet0"><h1 class="serif">Live classes, slides and attendance in one place.</h1><p class="mu" style="margin:0">Teach, train or join a session from any phone, tablet or laptop.</p>
   <div class="stk"><button class="btn" data-a="start" data-v="join">Join a class</button><button class="btn alt" data-a="start" data-v="create">Create a class</button></div></div>
@@ -762,7 +799,7 @@ html:not([data-theme="light"]) #room,:root[data-theme="light"] #room{--bg:#1a261
 <button class="themeb fl" data-theme-toggle aria-label="Switch theme"></button>
 <section id="dashboard" class="dashpage on">
  <aside class="ns">
-  <div class="nbrand"><img src="logo.svg" alt=""><span>VT-Room</span></div>
+  <div class="nbrand"><img src="logo-512.png" alt=""><span>VT-Room</span></div>
   <nav class="nnav" aria-label="Main menu">
    <button class="ni active" id="nHome" data-a="dhome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
    <button class="ni" id="nCls" data-a="dclasses"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Classes</span></button>
@@ -1223,7 +1260,7 @@ async function notesLoad(force){if(!ACC||!proOK())return;if(NOTES&&!force)return
 function notesPanel(){if(!proOK())return `<div class="dsh"><h3 class="dsec" style="margin:0">Class notes</h3></div><div class="card"><p class="mu" style="font-size:13px;margin:0">The note taker writes a transcript of your class and keeps it here. It is a Pro feature.</p></div>`;
  if(!NOTES){notesLoad();return `<div class="dsh"><h3 class="dsec" style="margin:0">Class notes</h3></div><p class="mu">Loading your notes…</p>`}
  return `<div class="dsh"><h3 class="dsec" style="margin:0">Class notes</h3><button type="button" class="btn sm alt" data-a="notesref" style="margin:0">Refresh</button></div>`+(NOTEERR?`<p class="mu" style="font-size:12.5px">${esc(NOTEERR)}</p>`:'')+(NOTES.length?NOTES.map(n=>`<div class="cls"><div class="ch"><b>${esc(n.title)}</b><span>${n.lines} lines</span></div><div class="mu cw">${esc(new Date(n.created_at).toLocaleString())}</div><div class="ca"><button type="button" class="btn sm" data-a="notedl" data-v="${esc(n.id)}">Download</button><button type="button" class="btn sm alt" data-a="notedel" data-v="${esc(n.id)}">Delete</button></div></div>`).join(''):'<div class="card"><p class="mu" style="font-size:13px;margin:0">No notes yet. Turn on the note taker during a class and the transcript is saved here when you leave.</p></div>')}
-function dashAbout(){return `<div class="abt"><img class="abl" src="logo.svg" alt="" width="60" height="60"><h3 class="serif">VT-Room – Virtual Training Room</h3>
+function dashAbout(){return `<div class="abt"><img class="abl" src="logo-512.png" alt="" width="60" height="60"><h3 class="serif">VT-Room – Virtual Training Room</h3>
  <p><span class="nb">VT-Room</span> is a modern virtual conferencing and collaboration platform designed to facilitate seamless online learning, meetings, presentations, and professional engagements.</p>
  <p>Equipped with powerful interactive tools, <span class="nb">VT-Room</span> provides users with an integrated digital environment featuring a dedicated presentation area, real-time screen sharing, and an interactive whiteboard for illustrations, annotations, and collaborative learning.</p>
  <p>Developed by Extreme-Go Tech, a digital technology company led by Onu Sunday, Founder and CEO, <span class="nb">VT-Room</span> is designed to enhance virtual communication, simplify knowledge sharing, and make remote collaboration more engaging, productive, and effective.</p>
@@ -1292,7 +1329,7 @@ function nCard(c){const live=c.status==='live'||c.status==='open',sched=c.status
  const st=live?'<span class="npill l">Live now</span>':sched?'<span class="npill v">Scheduled</span>':'<span class="npill g">Completed</span>';
  return `<div class="ncard"><div class="mn"><h3>${esc(c.title||'Virtual class')}</h3><div class="npills">${st}<span class="npill">${c.mode==='open'?'Anyone with the code':'Admits each person'}</span>${owner?'':'<span class="npill v">Co-host</span>'}</div><div class="ndate">${NI.cal}<span>${esc(when)}</span></div></div>${act}${menu}</div>`}
 function dashProfile2(){const pro=ACC&&ACC.plan==='pro';
- if(!ACC)return `<div class="nwho"><div class="nav"><span class="ph"><img src="logo.svg" alt="" style="width:100%;height:100%"></span></div><div><h1>Welcome to VT-Room</h1><div class="nmail">Live classes, slides and attendance in one place.</div><button type="button" class="nsignin" data-a="acct">Sign in or create account</button></div></div>`;
+ if(!ACC)return `<div class="nwho"><div class="nav"><span class="ph"><img src="logo-512.png" alt="" style="width:100%;height:100%"></span></div><div><h1>Welcome to VT-Room</h1><div class="nmail">Live classes, slides and attendance in one place.</div><button type="button" class="nsignin" data-a="acct">Sign in or create account</button></div></div>`;
  const av=myAvatar()?`<img class="ph" src="${esc(myAvatar())}" alt="">`:`<span class="ph">${esc((ACC.name||ACC.email||'V').slice(0,1).toUpperCase())}</span>`;
  return `<div class="nwho"><button type="button" class="nav" data-a="dprofile" aria-label="My profile" style="border:0;background:none;padding:0;cursor:pointer">${av}<span class="nbd"><span style="color:#f2b632">★</span>${pro?'Pro':'Free'}</span></button><div><h1>${esc(ACC.name||ACC.email.split('@')[0])}</h1><div class="nmail">${NI.mail}<span>${esc(ACC.email)}</span></div></div></div>`}
 function renderDashboard(){
@@ -1309,7 +1346,7 @@ function renderDashboard(){
  const pro=ACC&&ACC.plan==='pro',lim=(ACC&&ACC.limitMin)||(CFG&&CFG.freeMinutes)||40;
  const plan=`<div class="npl"><span class="pi">${NI.star}</span><div><b>${ACC?(pro?'Pro plan':'Free plan'):'Free plan'}</b><small>${pro?'Unlimited class time':'Longest class '+lim+' min'}${pro&&ACC.periodEnd?' · '+(ACC.ending?'ends ':'renews ')+new Date(ACC.periodEnd).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}</small></div>${!ACC?'<button type="button" class="nb" data-a="acct">Sign in</button>':pro?'<button type="button" class="nb" data-a="portal">Manage plan</button>':'<button type="button" class="nb" data-a="upgrade">Upgrade to Pro</button>'}</div>`;
  const list=live.concat(up);
- c.innerHTML=head+`<div class="ngr"><div class="nl"><div class="nins"><div class="nih"><span>${NI.bulb}</span>Insights</div><div class="nbig">${cur[0]}</div><div class="ncap">${cur[1]}</div><p class="ntx">${NTXT}</p><div class="nctl"><button type="button" class="ar" data-a="nslide" data-v="p" aria-label="Previous">${NI.prev}</button><div class="nbars">${[0,1,2].map(i=>`<button type="button" class="${i===NS%3?'on':''}" data-a="nslide" data-v="${i}" aria-label="Insight ${i+1}"></button>`).join('')}</div><button type="button" class="ar" data-a="nslide" data-v="n" aria-label="Next">${NI.next}</button></div></div>${plan}</div>
+ c.innerHTML=head+`<div class="ngr"><div class="nl"><div class="nins"><div class="nih"><span>${NI.bulb}</span>Insights</div><p class="ntx">${NTXT}</p></div>${plan}</div>
   <div class="nr"><h2>Manage Class/Meeting</h2>${busy?'<div class="nempty">Loading your classes…</div>':list.length?list.map(nCard).join(''):`<div class="nempty"><b>No classes yet</b>${ACC?'Your live and scheduled classes appear here.':'Sign in to see your classes, or join one with a code.'}</div>`}<div class="nact"><button type="button" class="nb" data-a="start" data-v="create">Create a Class</button><button type="button" class="nb ghost" data-a="start" data-v="join">Join a Class</button></div></div></div>`}
 
 function renderAcct(){renewBanner();const b=$('#acctb');
