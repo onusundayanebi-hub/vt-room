@@ -149,3 +149,5 @@ App-wide theme is cream and deep green with lime accents. The class room has the
 - Insights card: class count removed, card shortened.
 
 - Logo: new VT community logo (in-app, installed app icon, PWA, apple-touch). Browser tab icon: connected-people mark in a dark-to-light green gradient. Animated loader (spinning ring, pulsing logo, floating mark) shows on startup.
+
+- Home screen redesigned as a landing page (pill nav, hero, device mockup with floating cards, features). Classes view keeps the sidebar.
