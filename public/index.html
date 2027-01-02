@@ -839,6 +839,9 @@ body,button,input,select,textarea{font-family:var(--f)}.serif{font-family:var(--
  .fl6{order:2;width:auto;transform:rotate(-2deg)}.fl7{order:3;width:auto;transform:rotate(2deg)}
  .fl3{order:4;grid-column:1/-1;width:auto;transform:rotate(-1deg)}
 }
+.hm-nav{border:1.5px solid rgba(20,89,75,.55);box-shadow:0 0 0 3px rgba(20,89,75,.10),0 0 16px 4px rgba(20,89,75,.32),0 8px 26px rgba(20,89,75,.18)}
+:root[data-theme="dark"] .hm-nav{border-color:rgba(190,235,150,.6);box-shadow:0 0 0 3px rgba(190,235,150,.12),0 0 16px 4px rgba(190,235,150,.34),0 8px 26px rgba(190,235,150,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-nav{border-color:rgba(190,235,150,.6);box-shadow:0 0 0 3px rgba(190,235,150,.12),0 0 16px 4px rgba(190,235,150,.34),0 8px 26px rgba(190,235,150,.16)}}
 @media(min-width:901px){.hm-stage{margin-top:-14px}}
 @media(max-width:1000px){.hm-grid{grid-template-columns:1fr 1fr}.hm-two{grid-template-columns:1fr}}
 @media(max-width:900px){.hm-links{display:none}}.hm-links button{white-space:nowrap}
